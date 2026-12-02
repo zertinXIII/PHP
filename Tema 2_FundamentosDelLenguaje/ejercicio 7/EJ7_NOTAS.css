@@ -1,0 +1,70 @@
+/* ===== ESTILOS GENERALES ===== */
+body {                                          /* Aplica a toda la página */
+    font-family: Arial, sans-serif;             /* Fuente legible y común */
+    background: #f4f4f4;                        /* Fondo gris muy claro */
+    padding: 20px;                              /* Espacio interior alrededor del contenido */
+    color: #333;                                /* Color de texto gris oscuro */
+}
+
+h1 {                                            /* Encabezado principal */
+    text-align: center;                         /* Centra el texto */
+    color: #2c3e50;                             /* Azul oscuro elegante */
+    margin-bottom: 30px;                        /* Separación inferior */
+}
+
+/* ===== FORMULARIOS ===== */
+form {                                          /* Estilo común para todos los formularios */
+    max-width: 400px;                           /* Ancho máximo del formulario */
+    margin: 0 auto;                             /* Centra el formulario horizontalmente */
+    background: white;                          /* Fondo blanco */
+    padding: 20px;                              /* Espacio interior */
+    border-radius: 8px;                         /* Esquinas redondeadas */
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.15);   /* Sombra suave */
+}
+
+label {                                         /* Etiquetas descriptivas */
+    display: block;                             /* Ocupa toda la línea */
+    margin-bottom: 5px;                         /* Separación con el input */
+    font-weight: bold;                          /* Texto en negrita */
+}
+
+input[type="text"],                             /* Campos de texto */
+input[type="number"],                           /* Campos numéricos */
+input[type="email"] {                           /* Campos de email */
+    width: 100%;                                /* Ocupan todo el ancho disponible */
+    padding: 8px;                               /* Espacio interior */
+    border: 1px solid #ccc;                     /* Borde gris claro */
+    border-radius: 4px;                         /* Esquinas redondeadas */
+    box-sizing: border-box;                     /* El padding no aumenta el ancho total */
+    margin-bottom: 15px;                        /* Separación con el siguiente campo */
+}
+
+input[type="submit"] {                          /* Botón de envío */
+    background: #3498db;                        /* Fondo azul */
+    color: white;                               /* Texto blanco */
+    padding: 10px 20px;                         /* Espacio interior */
+    border: none;                               /* Sin borde */
+    border-radius: 4px;                         /* Esquinas redondeadas */
+    cursor: pointer;                            /* Cursor en forma de mano */
+    font-size: 16px;                            /* Tamaño de letra */
+}
+
+input[type="submit"]:hover {                    /* Al pasar el ratón por el botón */
+    background: #2980b9;                        /* Azul más oscuro */
+}
+
+/* ===== ENLACES ===== */
+a {                                             /* Estilo común para todos los enlaces */
+    color: #3498db;                             /* Azul */
+    text-decoration: none;                      /* Sin subrayado */
+}
+
+a:hover {                                       /* Al pasar el ratón por el enlace */
+    text-decoration: underline;                 /* Se subraya */
+}
+
+/* ===== RESULTADOS ===== */
+p {                                             /* Párrafos de resultado */
+    text-align: center;                         /* Centrados */
+    font-size: 18px;                            /* Un poco más grandes */
+}

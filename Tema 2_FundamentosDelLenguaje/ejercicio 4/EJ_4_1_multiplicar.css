@@ -1,0 +1,46 @@
+body {
+  font-family: Arial, sans-serif;
+  background: white;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: black;
+}
+
+.contenedor {
+  display: flex;           /* Coloca las tablas en fila */
+  flex-wrap: wrap;         /* Si no caben, saltan a otra línea */
+  justify-content: center; /* Las centra en la pantalla */
+  gap: 20px;               /* Separación entre tablas */
+}
+
+.tabla {
+  width: 220px;            /* Ancho fijo para que todas sean iguales */
+  border-collapse: collapse; /* Une los bordes para que no haya líneas dobles */
+  background: white;
+  box-shadow: 0px 2px 5px black; /* Sombra suave */
+}
+
+/* Encabezado de la tabla (Tabla del 1) */
+.tabla th {
+  background: blue;     /* Azul medio como en la imagen */
+  color: white;            /* Texto blanco */
+  padding: 10px;
+  text-align: center;
+  font-size: 16px;
+}
+
+/* Celdas de datos (1 x 1 | 1) */
+.tabla td {
+  border: 1px solid grey;  /* Borde gris claro visible */
+  color: black;             /* Texto gris oscuro (casi negro) */
+  padding: 8px;
+  text-align: center;
+}
+
+/* Efecto cebra: filas pares de color azul muy clarito */
+.tabla tr:nth-child(even) {
+  background: lightblue;     /* Azul clarito como en la imagen */
+}

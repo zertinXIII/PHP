@@ -1,0 +1,17 @@
+<!DOCTYPE html>                                       
+<html lang="es">                                       
+<head>                                                 
+    <meta charset="UTF-8">                            
+    <title>Formulario DNI</title>                     
+</head>                                                
+<body>                                                 
+    <h1>Calcula la letra del DNI</h1>                 
+
+    <!-- Formulario que envía el DNI al PHP por el método GET -->
+    <form action="EJ6_2_DNI_PROCESADO_FORMULARIO.php" method="get"> <!-- Formulario con action y method -->
+        <label for="dni">Introduce tu DNI (solo números):</label><br><br> <!-- Etiqueta descriptiva -->
+        <input type="number" id="dni" name="dni" required> <!-- Campo numérico obligatorio -->
+        <input type="submit" value="Calcular letra">  <!-- Botón de envío -->
+    </form>                                            
+</body>                                                
+</html>                                                

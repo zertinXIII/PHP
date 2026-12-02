@@ -1,0 +1,48 @@
+/* body: aplica estilos a todo el cuerpo de la página */
+body {
+    font-family: Arial, sans-serif;   /* Fuente de texto: Arial, si no está usa cualquier sans-serif */
+    background: aliceblue;            /* Color de fondo general (azul muy claro) */
+    padding: 20px;                    /* Espacio interno de 20px por los 4 lados */
+}
+
+/* h1: estilos para el título principal */
+h1 {
+    text-align: center;               /* Centra el texto horizontalmente */
+    color: darkslategray;             /* Color del texto: gris pizarra oscuro */
+}
+
+/* .contenedor: caja que envuelve todas las tablas */
+.contenedor {
+    display: flex;                    /* Activa Flexbox para colocar las tablas en fila */
+    flex-wrap: wrap;                  /* Permite que las tablas salten a la siguiente línea si no caben */
+    justify-content: center;          /* Centra horizontalmente las tablas dentro del contenedor */
+}
+
+/* .tabla: estilos para cada tabla de multiplicar */
+.tabla {
+    width: 200px;                     /* Ancho fijo de cada tabla */
+    margin: 20px;                     /* Margen externo de 20px por los 4 lados */
+    border-collapse: collapse;        /* Une los bordes de celdas adyacentes en uno solo */
+    background: white;                /* Fondo blanco para cada tabla */
+    box-shadow: 0px 2px 6px lightgray;/* Sombra: desplazamiento X=0, Y=2px, desenfoque=6px, color gris claro */
+}
+
+/* .tabla th: estilos para las celdas de encabezado de cada tabla */
+.tabla th {
+    background: steelblue;            /* Fondo azul acero para el encabezado */
+    color: white;                     /* Texto blanco para contrastar con el azul */
+    padding: 8px;                     /* Relleno interno de 8px por los 4 lados */
+    text-align: center;               /* Centra el texto dentro de la celda */
+}
+
+/* .tabla td: estilos para las celdas de datos de cada tabla */
+.tabla td {
+    border: 1px solid gainsboro;      /* Borde de 1px continuo, color gris muy claro */
+    padding: 6px;                     /* Relleno interno de 6px por los 4 lados */
+    text-align: center;               /* Centra el texto dentro de la celda */
+}
+
+/* .tabla tr:nth-child(even): aplica a las filas pares (2ª, 4ª, 6ª...) */
+.tabla tr:nth-child(even) {
+    background: aliceblue;            /* Fondo azul muy claro para crear efecto cebra */
+}

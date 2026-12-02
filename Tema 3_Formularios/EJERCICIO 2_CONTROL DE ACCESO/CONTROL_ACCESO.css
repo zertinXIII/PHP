@@ -1,0 +1,54 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    padding: 20px;
+}
+
+.caja {
+    background: #fff;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+}
+
+h1 {
+    color: #333;
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 6px;
+    margin-top: 4px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+input[type="submit"] {
+    background: #071bf5;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background: #e35d04;
+}
+
+a {
+    color: #5b5bd6;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}

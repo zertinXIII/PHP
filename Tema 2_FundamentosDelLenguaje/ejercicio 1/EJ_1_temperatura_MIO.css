@@ -1,0 +1,56 @@
+/* body: Aplica estilos a TODA la página (el cuerpo del documento) */
+body {
+    font-family: Arial, sans-serif;   /* Fuente de texto: Arial; si no existe, usa cualquier sans-serif */
+    background: whitesmoke;           /* Color de fondo de toda la página (blanco humo) */
+    padding: 20px;                    /* Espacio INTERNO: separa el contenido del borde de la página 20px por los 4 lados */
+}
+
+/* h2: Estilos para los títulos de nivel 2 */
+h2 {
+    text-align: center;               /* Centra horizontalmente el texto */
+    color: darkslategray;             /* Color del texto: gris pizarra oscuro */
+}
+
+/* table: Estilos para la tabla */
+table {
+    width: 60%;                       /* Ocupa el 60% del ancho de su contenedor (el body) */
+    margin: 20px auto;                /* MARGEN EXTERNO: 
+                                          - 20px arriba y abajo
+                                          - auto a izquierda y derecha → CENTRA la tabla horizontalmente */
+    border-collapse: collapse;        /* Une los bordes de celdas adyacentes en uno solo (sin doble línea) */
+    background: white;                /* Fondo blanco para la tabla */
+    box-shadow: 0px 2px 6px lightgray;/* Sombra: desplazamiento X=0, Y=2px, desenfoque=6px, color gris claro */
+}
+
+/* th, td: Estilos comunes para celdas de encabezado y de datos */
+th, td {
+    border: 1px solid gainsboro;      /* BORDE: 1px de grosor, estilo continuo (solid), color gris muy claro */
+    padding: 8px 12px;                /* RELLENO INTERNO de la celda:
+                                          - 8px arriba y abajo
+                                          - 12px izquierda y derecha
+                                         → separa el texto del borde de la celda */
+    text-align: center;               /* Centra el texto dentro de cada celda */
+}
+
+/* th: Solo para las celdas de encabezado (primera fila) */
+th {
+    background: steelblue;            /* Fondo azul acero para los encabezados */
+    color: white;                     /* Texto blanco para que contraste con el azul */
+}
+
+/* tr:nth-child(even): Aplica a las FILAS PARES (2ª, 4ª, 6ª...) */
+tr:nth-child(even) {
+    background: aliceblue;            /* Fondo azul muy claro → efecto "cebra" para leer mejor la tabla */
+}
+
+/* .ok: Clase aplicada cuando NO se superaron los 4º */
+.ok {
+    color: green;                     /* Texto verde */
+    font-weight: bold;                /* Texto en NEGRITA */
+}
+
+/* .alerta: Clase aplicada cuando SÍ se superaron los 4º */
+.alerta {
+    color: red;                       /* Texto rojo */
+    font-weight: bold;                /* Texto en NEGRITA */
+}

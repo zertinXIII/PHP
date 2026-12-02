@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glosario de Servidores Web — Guía de Estudio</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --bg-card-hover: #334155;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent2: #a78bfa;
+    --green: #4ade80;
+    --orange: #fb923c;
+    --red: #f87171;
+    --border: #334155;
+    --code-bg: #0b1220;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    padding: 3rem 1.5rem 2rem;
+    text-align: center;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  header h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  header p {
+    color: var(--text-muted);
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* Barra de progreso */
+  .progress-bar {
+    position: sticky;
+    top: 0;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.5rem;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    backdrop-filter: blur(10px);
+  }
+
+  .progress-bar .track {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-bar .fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    transition: width 0.3s ease;
+  }
+
+  .progress-bar .label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Índice */
+  .toc {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .toc h2 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    color: var(--accent);
+  }
+
+  .toc ol {
+    columns: 2;
+    column-gap: 2rem;
+    margin: 0;
+    padding-left: 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 600px) {
+    .toc ol { columns: 1; }
+  }
+
+  .toc a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .toc a:hover { color: var(--accent); }
+
+  /* Tarjetas de sección */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+  }
+
+  .card h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.3rem;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .card h2 .num {
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 50%;
+    width: 1.7rem;
+    height: 1.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .card h3 {
+    color: var(--accent2);
+    font-size: 1rem;
+    margin: 1.25rem 0 0.5rem;
+  }
+
+  .card p { margin: 0.5rem 0; }
+
+  /* Diagramas en bloque de código */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+    font-family: "Fira Code", "Courier New", monospace;
+  }
+
+  code {
+    background: var(--code-bg);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.88em;
+    color: var(--orange);
+    font-family: "Fira Code", "Courier New", monospace;
+  }
+
+  pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+  }
+
+  /* Listas */
+  ul, ol { padding-left: 1.5rem; }
+  li { margin: 0.35rem 0; }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  .badge-green { background: rgba(74, 222, 128, 0.15); color: var(--green); }
+  .badge-blue  { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
+  .badge-orange{ background: rgba(251, 146, 60, 0.15); color: var(--orange); }
+  .badge-red   { background: rgba(248, 113, 113, 0.15); color: var(--red); }
+
+  /* Cajas destacadas */
+  .box {
+    border-left: 4px solid var(--accent);
+    background: rgba(56, 189, 248, 0.07);
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin: 1rem 0;
+  }
+
+  .box.warning { border-color: var(--orange); background: rgba(251, 146, 60, 0.07); }
+  .box.danger  { border-color: var(--red);    background: rgba(248, 113, 113, 0.07); }
+  .box.success { border-color: var(--green);  background: rgba(74, 222, 128, 0.07); }
+
+  .box strong { color: var(--accent); }
+  .box.warning strong { color: var(--orange); }
+  .box.danger  strong { color: var(--red); }
+  .box.success strong { color: var(--green); }
+
+  /* Botón de check para progreso */
+  .card .check {
+    float: right;
+    background: transparent;
+    border: 2px solid var(--border);
+    color: var(--text-muted);
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .card .check:hover { border-color: var(--accent); color: var(--accent); }
+  .card.done { border-color: var(--green); }
+  .card.done .check { background: var(--green); border-color: var(--green); color: var(--bg); }
+
+  /* Tabla resumen */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 1rem;
+  }
+
+  th, td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+
+  th {
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  tr:hover td { background: rgba(56, 189, 248, 0.04); }
+
+  /* ====== TABLA COMPARATIVA DE SERVIDORES ====== */
+  .compare-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .compare-section h2 {
+    margin: 0 0 0.5rem;
+    color: var(--accent);
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .compare-section > p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 0 0 1rem;
+  }
+
+  .compare-wrapper {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  table.compare {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    margin: 0;
+    background: var(--bg-card);
+    border-radius: 0;
+  }
+
+  table.compare th,
+  table.compare td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  table.compare th:last-child,
+  table.compare td:last-child {
+    border-right: none;
+  }
+
+  table.compare tr:last-child td {
+    border-bottom: none;
+  }
+
+  table.compare thead th {
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: none;
+    letter-spacing: 0.3px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  table.compare thead th:first-child {
+    text-align: left;
+    background: rgba(167, 139, 250, 0.12);
+    color: var(--accent2);
+  }
+
+  table.compare tbody td:first-child {
+    background: rgba(167, 139, 250, 0.06);
+    color: var(--accent2);
+    font-weight: 600;
+    white-space: nowrap;
+    font-size: 0.85rem;
+  }
+
+  table.compare tbody tr:hover td {
+    background: rgba(56, 189, 248, 0.05);
+  }
+
+  table.compare tbody tr:hover td:first-child {
+    background: rgba(167, 139, 250, 0.12);
+  }
+
+  /* Etiqueta de servidor en cabecera */
+  .srv-name {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .srv-sub {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+  }
+
+  /* Volver arriba */
+  .top-btn {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+  }
+
+  .top-btn:hover { transform: translateY(-3px); }
+  .top-btn.show { display: flex; }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .card { padding: 1.1rem; }
+    .card h2 { font-size: 1.1rem; }
+    pre { font-size: 0.75rem; }
+    table.compare th,
+    table.compare td {
+      padding: 0.6rem 0.7rem;
+      font-size: 0.78rem;
+    }
+  }
+
+  /* ============================================================
+     ESTILOS DE IMPRESIÓN / PDF
+     Convierte el diseño oscuro a un formato claro, limpio y
+     apto para papel A4. Solo se aplican al imprimir.
+     ============================================================ */
+  @media print {
+    @page {
+      size: A4;
+      margin: 15mm 12mm;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #ffffff;
+      --text: #1a1a1a;
+      --text-muted: #555555;
+      --accent: #0055aa;
+      --accent2: #6633aa;
+      --green: #1a7a3a;
+      --orange: #b35c00;
+      --red: #b02020;
+      --border: #cccccc;
+      --code-bg: #f5f5f5;
+    }
+
+    /* Fuerza la impresión de colores de fondo */
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      background: #ffffff !important;
+      color: #1a1a1a !important;
+      font-size: 10.5pt;
+      line-height: 1.45;
+    }
+
+    /* Ocultar elementos interactivos que no sirven en papel */
+    .progress-bar,
+    .top-btn,
+    .card .check {
+      display: none !important;
+    }
+
+    /* Cabecera compacta y clara */
+    header {
+      background: #ffffff !important;
+      padding: 0 0 0.75rem !important;
+      border-bottom: 2px solid #0055aa;
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+
+    header h1 {
+      font-size: 22pt !important;
+      color: #0055aa !important;
+      -webkit-text-fill-color: #0055aa !important;
+      background: none !important;
+      margin: 0 0 0.25rem !important;
+    }
+
+    header p { color: #555 !important; font-size: 9.5pt; }
+
+    .container { padding: 0 !important; max-width: 100% !important; }
+
+    /* Índice: fondo claro, sin cortes */
+    .toc {
+      background: #f9f9f9 !important;
+      border: 1px solid #ccc !important;
+      padding: 0.75rem 1rem !important;
+      margin-bottom: 1rem !important;
+      page-break-inside: avoid;
+      page-break-after: always;
+    }
+
+    .toc h2 { color: #0055aa !important; font-size: 12pt !important; margin-bottom: 0.5rem !important; }
+    .toc a { color: #1a1a1a !important; }
+    .toc ol { font-size: 9.5pt; }
+
+    /* Comparativa: en su propia página (es ancha) */
+    .compare-section {
+      background: #ffffff !important;
+      border: 1px solid #ccc !important;
+      padding: 0.75rem 0.9rem !important;
+      margin-bottom: 1rem !important;
+      page-break-inside: avoid;
+      page-break-after: always;
+    }
+
+    .compare-section h2 { color: #0055aa !important; font-size: 13pt !important; }
+    .compare-section > p { color: #555 !important; font-size: 9pt; }
+
+    .compare-wrapper {
+      overflow: visible !important;
+      border: 1px solid #ccc !important;
+    }
+
+    table.compare {
+      min-width: 0 !important;
+      width: 100% !important;
+      font-size: 7.5pt !important;
+    }
+
+    table.compare th,
+    table.compare td {
+      padding: 0.3rem 0.4rem !important;
+      font-size: 7.5pt !important;
+      line-height: 1.25 !important;
+      border-color: #ccc !important;
+    }
+
+    table.compare thead th {
+      background: #e6f0fa !important;
+      color: #0055aa !important;
+    }
+
+    table.compare thead th:first-child {
+      background: #ece4f7 !important;
+      color: #6633aa !important;
+    }
+
+    table.compare tbody td:first-child {
+      background: #f5eefa !important;
+      color: #6633aa !important;
+    }
+
+    /* Tarjetas: blancas, sin cortes, compactas */
+    .card {
+      background: #ffffff !important;
+      border: 1px solid #ccc !important;
+      padding: 0.8rem 1rem !important;
+      margin-bottom: 0.75rem !important;
+      page-break-inside: avoid;
+      page-break-after: auto;
+    }
+
+    /* Ignorar el estado "done" al imprimir */
+    .card.done { border-color: #ccc !important; }
+
+    .card h2 {
+      color: #0055aa !important;
+      font-size: 12.5pt !important;
+      margin: 0 0 0.4rem !important;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid #eeeeee;
+    }
+
+    .card h2 .num {
+      background: #0055aa !important;
+      color: #ffffff !important;
+    }
+
+    .card h3 {
+      color: #6633aa !important;
+      font-size: 10.5pt !important;
+      margin: 0.75rem 0 0.3rem !important;
+    }
+
+    .card p { font-size: 10pt; margin: 0.35rem 0; }
+
+    /* Diagramas de código */
+    pre {
+      background: #f5f5f5 !important;
+      color: #1a1a1a !important;
+      border: 1px solid #dddddd !important;
+      font-size: 8.5pt !important;
+      padding: 0.5rem 0.7rem !important;
+      page-break-inside: avoid;
+      line-height: 1.35;
+    }
+
+    code {
+      background: #f5f5f5 !important;
+      color: #b35c00 !important;
+      padding: 0.05rem 0.3rem;
+      font-size: 0.9em;
+    }
+
+    pre code { color: #1a1a1a !important; background: none !important; }
+
+    /* Badges: fondo claro con borde */
+    .badge {
+      border: 1px solid currentColor;
+      font-size: 8pt !important;
+      padding: 0.1rem 0.45rem !important;
+    }
+
+    .badge-blue   { background: #e6f0fa !important; color: #0055aa !important; }
+    .badge-green  { background: #e6f5ec !important; color: #1a7a3a !important; }
+    .badge-orange { background: #fbeee0 !important; color: #b35c00 !important; }
+    .badge-red    { background: #fae5e5 !important; color: #b02020 !important; }
+
+    /* Cajas destacadas: sutiles en papel */
+    .box {
+      background: #f5f9fd !important;
+      border-left: 4px solid #0055aa !important;
+      padding: 0.5rem 0.75rem !important;
+      margin: 0.6rem 0 !important;
+      page-break-inside: avoid;
+    }
+
+    .box.warning { background: #fdf5eb !important; border-color: #b35c00 !important; }
+    .box.danger  { background: #fcecec !important; border-color: #b02020 !important; }
+    .box.success { background: #eaf7ef !important; border-color: #1a7a3a !important; }
+
+    .box strong { color: inherit !important; }
+
+    /* Tabla resumen final */
+    table {
+      background: #ffffff !important;
+      page-break-inside: avoid;
+      font-size: 9pt !important;
+    }
+
+    th {
+      background: #e6f0fa !important;
+      color: #0055aa !important;
+      font-size: 9pt !important;
+      padding: 0.4rem 0.6rem !important;
+    }
+
+    td {
+      padding: 0.4rem 0.6rem !important;
+      border-color: #cccccc !important;
+      font-size: 9pt !important;
+    }
+
+    /* El resumen final empieza en página nueva */
+    h2:has(+ table) {
+      page-break-before: always;
+      color: #0055aa !important;
+      font-size: 14pt !important;
+    }
+
+    footer {
+      color: #777 !important;
+      border-top: 1px solid #cccccc !important;
+      padding: 0.75rem !important;
+      font-size: 8.5pt;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌐 Glosario de Servidores Web</h1>
+  <p>Guía de estudio interactiva · Apache · Nginx · IIS · Caddy</p>
+</header>
+
+<div class="progress-bar">
+  <span class="label">Progreso</span>
+  <div class="track"><div class="fill" id="progressFill"></div></div>
+  <span class="label" id="progressLabel">0 / 20</span>
+</div>
+
+<div class="container">
+
+  <!-- ============ TABLA COMPARATIVA DE SERVIDORES ============ -->
+  <section class="compare-section">
+    <h2>⚖️ Comparativa rápida de servidores web</h2>
+    <p>Resumen de diferencias clave entre los cuatro servidores más usados.</p>
+
+    <div class="compare-wrapper">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Apache HTTP Server</th>
+            <th>Nginx</th>
+            <th>Microsoft IIS</th>
+            <th>Caddy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Plataformas soportadas</td>
+            <td>Linux, Windows, macOS, Unix y derivados</td>
+            <td>Linux, Windows, macOS, BSD, Unix</td>
+            <td>Principalmente Windows Server</td>
+            <td>Linux, Windows, macOS, BSD</td>
+          </tr>
+          <tr>
+            <td>Modelo de concurrencia / enfoque</td>
+            <td>Basado en procesos e hilos (MPM: prefork, worker, event). Muy flexible mediante módulos</td>
+            <td>Arquitectura event-driven (orientada a eventos). Maneja miles de conexiones con pocos recursos</td>
+            <td>Basado en arquitectura modular de Windows con procesos de trabajo (worker processes) y pools de aplicaciones</td>
+            <td>Basado en Go, arquitectura moderna orientada a concurrencia con goroutines</td>
+          </tr>
+          <tr>
+            <td>TLS y reverse proxy</td>
+            <td>Compatible con HTTPS mediante mod_ssl. Reverse proxy mediante mod_proxy</td>
+            <td>Excelente soporte TLS. Muy usado como reverse proxy, balanceador y gateway</td>
+            <td>Soporte TLS integrado con certificados de Windows. Reverse proxy mediante Application Request Routing (ARR)</td>
+            <td>TLS automático mediante Let's Encrypt. Reverse proxy muy sencillo mediante configuración mínima</td>
+          </tr>
+          <tr>
+            <td>Integración con PHP</td>
+            <td>Excelente integración tradicional mediante mod_php, PHP-FPM o FastCGI</td>
+            <td>Muy habitual con PHP-FPM. Es una de las combinaciones más usadas actualmente</td>
+            <td>Mediante FastCGI con PHP para Windows</td>
+            <td>Mediante FastCGI hacia PHP-FPM o servidores externos</td>
+          </tr>
+          <tr>
+            <td>Configuración y facilidad de despliegue</td>
+            <td>Muy configurable, pero puede ser compleja. Usa archivos .conf y .htaccess</td>
+            <td>Configuración más simple y centralizada. Requiere conocer su sintaxis propia</td>
+            <td>Interfaz gráfica muy completa (IIS Manager). Fácil para administradores Windows</td>
+            <td>Una de sus mayores ventajas: configuración extremadamente simple y HTTPS automático</td>
+          </tr>
+          <tr>
+            <td>Caso de uso recomendado</td>
+            <td>Servidores web tradicionales, hosting compartido, aplicaciones que necesitan muchos módulos</td>
+            <td>Alto rendimiento, sitios con mucho tráfico, reverse proxy, APIs, microservicios</td>
+            <td>Entornos empresariales basados en Windows, aplicaciones ASP.NET/.NET</td>
+            <td>Proyectos modernos, pequeñas empresas, desarrolladores que quieren HTTPS rápido y sencillo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ÍNDICE -->
+  <nav class="toc">
+    <h2>📑 Índice</h2>
+    <ol>
+      <li><a href="#t1">Servidor web</a></li>
+      <li><a href="#t2">Event-driven</a></li>
+      <li><a href="#t3">TLS</a></li>
+      <li><a href="#t4">Certificado TLS / SSL</a></li>
+      <li><a href="#t5">Reverse Proxy</a></li>
+      <li><a href="#t6">PHP-FPM</a></li>
+      <li><a href="#t7">FastCGI</a></li>
+      <li><a href="#t8">Módulo</a></li>
+      <li><a href="#t9">MPM</a></li>
+      <li><a href="#t10">Proceso</a></li>
+      <li><a href="#t11">Hilo (Thread)</a></li>
+      <li><a href="#t12">Worker Process</a></li>
+      <li><a href="#t13">Application Pool</a></li>
+      <li><a href="#t14">Balanceador de carga</a></li>
+      <li><a href="#t15">Alta disponibilidad</a></li>
+      <li><a href="#t16">Hosting compartido</a></li>
+      <li><a href="#t17">Microservicios</a></li>
+      <li><a href="#t18">API REST</a></li>
+      <li><a href="#t19">CMS</a></li>
+      <li><a href="#t20">Open Source</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <section class="card" id="t1">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">1</span> Servidor web (Web Server)</h2>
+    <p>Un <strong>servidor web</strong> es un programa que recibe peticiones de los usuarios (normalmente desde un navegador) y devuelve contenido.</p>
+    <pre><code>Usuario abre:
+https://www.ejemplo.com
+        ↓
+Servidor web recibe la petición
+        ↓
+Devuelve: HTML + CSS + imágenes + datos</code></pre>
+    <p><span class="badge badge-blue">Ejemplos</span> Apache · Nginx · IIS · Caddy</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="card" id="t2">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">2</span> Event-driven (orientado a eventos)</h2>
+    <p>El servidor funciona <strong>reaccionando a eventos</strong> en lugar de crear un proceso independiente para cada conexión.</p>
+    <h3>Un evento puede ser:</h3>
+    <ul>
+      <li>Un usuario entra en una página</li>
+      <li>Llega una petición HTTP</li>
+      <li>Se termina de enviar un archivo</li>
+      <li>Se recibe una respuesta de una aplicación</li>
+    </ul>
+    <h3>Modelo tradicional (Apache antiguo)</h3>
+    <pre><code>Usuario 1 ──> Proceso 1
+Usuario 2 ──> Proceso 2
+Usuario 3 ──> Proceso 3
+Usuario 4 ──> Proceso 4
+→ Cada usuario consume memoria.</code></pre>
+    <h3>Modelo event-driven (Nginx)</h3>
+    <pre><code>              ┌─────────┐
+Usuarios ────>│ Nginx   │
+              │ Eventos │
+              └─────────┘
+Un proceso atiende miles de conexiones.</code></pre>
+    <div class="box success">
+      <strong>Ventajas:</strong> menos consumo de memoria · más conexiones simultáneas · mejor rendimiento.
+    </div>
+    <div class="box">
+      <strong>Analogía del restaurante:</strong><br>
+      🔹 Tradicional → un camarero por cliente.<br>
+      🔹 Event-driven → un camarero atiende muchas mesas y solo actúa cuando hace falta.
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="card" id="t3">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">3</span> TLS (Transport Layer Security)</h2>
+    <p>Protocolo que proporciona <strong>seguridad en las comunicaciones por Internet</strong>. Es lo que hace posible:</p>
+    <pre><code>HTTP  →  HTTPS</code></pre>
+    <h3>¿Qué protege TLS?</h3>
+    <p><span class="badge badge-green">1. Confidencialidad</span> Evita que alguien lea la información.</p>
+    <pre><code>Sin TLS:
+Usuario:   "Mi contraseña es 1234"
+Atacante:  "Mi contraseña es 1234"
+
+Con TLS:
+Usuario:   "fj38dk29d..."
+Atacante:  "No puedo leerlo"</code></pre>
+    <p><span class="badge badge-green">2. Integridad</span> Evita que alguien modifique los datos durante el envío.</p>
+    <div class="box danger">
+      Enviar: <code>Transferir 100€</code><br>
+      Atacante: <code>Transferir 10000€</code><br>
+      <strong>TLS detecta la modificación.</strong>
+    </div>
+    <p><span class="badge badge-green">3. Autenticación</span> Comprueba que estás conectado al servidor real (evita <code>www.bancofalso.com</code>).</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="card" id="t4">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">4</span> Certificado TLS / SSL</h2>
+    <p>Archivo digital que <strong>identifica a un servidor</strong>.</p>
+    <pre><code>Dominio:      midominio.com
+Certificado:  "Este servidor pertenece realmente a midominio.com"</code></pre>
+    <p>Los navegadores comprueban ese certificado.</p>
+    <div class="box warning">
+      <strong>Nota:</strong> actualmente se usa <strong>TLS</strong>, aunque mucha gente sigue diciendo "certificado SSL".
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="card" id="t5">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">5</span> Reverse Proxy (Proxy inverso)</h2>
+    <p>Servidor que recibe peticiones de los usuarios y las envía a <strong>otros servidores internos</strong>. El usuario no contacta directamente con la aplicación.</p>
+    <pre><code>Sin reverse proxy:      Con reverse proxy:
+Usuario                 Usuario
+   |                       |
+   ↓                       ↓
+Aplicación web          Nginx
+                           |
+                           ├── Aplicación PHP
+                           ├── Node.js
+                           ├── Java
+                           └── Python</code></pre>
+    <h3>¿Para qué sirve?</h3>
+    <p><span class="badge badge-blue">1. Seguridad</span> Oculta los servidores internos.</p>
+    <p><span class="badge badge-blue">2. Balanceo de carga</span> Reparte usuarios entre varios servidores.</p>
+    <pre><code>              Nginx
+          /     |      \
+       Web1   Web2   Web3
+Si un servidor falla, envía tráfico a los demás.</code></pre>
+    <p><span class="badge badge-blue">3. HTTPS centralizado</span> Nginx gestiona TLS y envía tráfico interno sin cifrar.</p>
+    <pre><code>Usuario
+ HTTPS
+  |
+  ↓
+Nginx
+  |
+ HTTP interno
+  |
+Aplicación</code></pre>
+  </section>
+
+  <!-- 6 -->
+  <section class="card" id="t6">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">6</span> PHP-FPM (PHP FastCGI Process Manager)</h2>
+    <p>Sistema que ejecuta aplicaciones PHP de forma <strong>eficiente</strong>.</p>
+    <pre><code>Archivo: index.php
+&lt;?php
+echo "Hola";
+?&gt;
+
+Funcionamiento:
+Usuario → Nginx → PHP-FPM → Resultado HTML</code></pre>
+    <div class="box success">
+      <strong>Ventajas:</strong> mejor rendimiento · separa servidor web y PHP · maneja muchos usuarios.
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="card" id="t7">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">7</span> FastCGI</h2>
+    <p>Protocolo de comunicación entre un <strong>servidor web</strong> y una <strong>aplicación externa</strong>.</p>
+    <pre><code>Nginx
+ |
+ | FastCGI
+ |
+PHP-FPM</code></pre>
+    <p>Permite que Nginx se comunique con PHP sin tener PHP integrado dentro del servidor.</p>
+  </section>
+
+  <!-- 8 -->
+  <section class="card" id="t8">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">8</span> Módulo (Module)</h2>
+    <p>Extensión que <strong>añade funciones</strong> a un servidor.</p>
+    <pre><code>Apache básico →  Apache
+                    ├── SSL
+                    ├── PHP
+                    ├── Seguridad
+                    └── Compresión</code></pre>
+    <p>Es parecido a instalar extensiones en un navegador.</p>
+  </section>
+
+  <!-- 9 -->
+  <section class="card" id="t9">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">9</span> MPM (Multi-Processing Module)</h2>
+    <p>Sistema interno de Apache que decide <strong>cómo gestionar las conexiones</strong>.</p>
+    <h3>Tipos</h3>
+    <p><span class="badge badge-orange">Prefork</span> Un proceso por usuario. Más compatible, más memoria.</p>
+    <pre><code>Cliente 1 → Proceso 1
+Cliente 2 → Proceso 2</code></pre>
+    <p><span class="badge badge-orange">Worker</span> Procesos + hilos. Más eficiente.</p>
+    <pre><code>Proceso
+ ├── Hilo 1
+ ├── Hilo 2
+ └── Hilo 3</code></pre>
+    <p><span class="badge badge-orange">Event</span> Optimizado para muchas conexiones simultáneas. Similar a Nginx.</p>
+  </section>
+
+  <!-- 10 -->
+  <section class="card" id="t10">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">10</span> Proceso (Process)</h2>
+    <p>Un <strong>programa ejecutándose en memoria</strong>.</p>
+    <pre><code>Chrome.exe  = proceso
+apache2     = proceso
+nginx       = proceso</code></pre>
+  </section>
+
+  <!-- 11 -->
+  <section class="card" id="t11">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">11</span> Hilo (Thread)</h2>
+    <p>Unidad de trabajo <strong>dentro de un proceso</strong>. Los hilos comparten memoria del proceso.</p>
+    <pre><code>Proceso Photoshop
+ ├── Hilo interfaz
+ ├── Hilo filtros
+ └── Hilo guardado</code></pre>
+  </section>
+
+  <!-- 12 -->
+  <section class="card" id="t12">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">12</span> Worker Process</h2>
+    <p>Proceso trabajador. Es el proceso que <strong>realmente atiende usuarios</strong>.</p>
+    <pre><code>IIS
+ ↓
+Worker Process
+ ↓
+Página web</code></pre>
+  </section>
+
+  <!-- 13 -->
+  <section class="card" id="t13">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">13</span> Application Pool (Grupo de aplicaciones)</h2>
+    <p>Concepto de <strong>IIS</strong>. Es un espacio separado donde se ejecuta una aplicación.</p>
+    <pre><code>IIS
+ ├── Pool Web Empresa
+ │        └── Aplicación 1
+ │
+ └── Pool Web Clientes
+          └── Aplicación 2</code></pre>
+    <div class="box success">
+      <strong>Ventaja:</strong> si una aplicación falla, no afecta a las demás.
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section class="card" id="t14">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">14</span> Balanceador de carga (Load Balancer)</h2>
+    <p>Sistema que <strong>reparte usuarios entre varios servidores</strong>.</p>
+    <pre><code>              Usuarios
+                  |
+           Balanceador
+        /       |       \
+    Servidor1 Servidor2 Servidor3</code></pre>
+    <div class="box success">
+      <strong>Sirve para:</strong> mejor rendimiento · alta disponibilidad.
+    </div>
+  </section>
+
+  <!-- 15 -->
+  <section class="card" id="t15">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">15</span> Alta disponibilidad (High Availability)</h2>
+    <p>Un servicio debe estar disponible <strong>casi siempre</strong>. Ej: una web bancaria no puede apagarse.</p>
+    <h3>Se consigue con:</h3>
+    <ul>
+      <li>Servidores duplicados</li>
+      <li>Balanceadores</li>
+      <li>Copias de seguridad</li>
+      <li>Sistemas de recuperación</li>
+    </ul>
+  </section>
+
+  <!-- 16 -->
+  <section class="card" id="t16">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">16</span> Hosting compartido (Shared Hosting)</h2>
+    <p>Varios clientes utilizan el <strong>mismo servidor físico</strong>.</p>
+    <pre><code>Servidor físico
+├── Web cliente A
+├── Web cliente B
+└── Web cliente C</code></pre>
+    <p>Muy usado en páginas pequeñas.</p>
+  </section>
+
+  <!-- 17 -->
+  <section class="card" id="t17">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">17</span> Microservicios</h2>
+    <p>Arquitectura donde una aplicación grande se divide en <strong>pequeños servicios independientes</strong>.</p>
+    <pre><code>Aplicación tienda
+├── Servicio usuarios
+├── Servicio pagos
+├── Servicio productos
+└── Servicio envíos</code></pre>
+    <p>Cada servicio puede usar tecnologías diferentes.</p>
+  </section>
+
+  <!-- 18 -->
+  <section class="card" id="t18">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">18</span> API REST</h2>
+    <p>Una <strong>API</strong> es una forma de comunicación entre programas. <strong>REST</strong> es un estilo habitual para crear APIs usando HTTP.</p>
+    <pre><code>Aplicación móvil pide:   GET /usuarios/15
+Servidor responde:       { "nombre": "Juan" }</code></pre>
+  </section>
+
+  <!-- 19 -->
+  <section class="card" id="t19">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">19</span> CMS (Content Management System)</h2>
+    <p>Sistema para crear páginas web <strong>sin programar todo desde cero</strong>.</p>
+    <p><span class="badge badge-blue">Ejemplos:</span> WordPress · Joomla · Drupal</p>
+    <p>Normalmente funcionan con: <code>Apache + PHP + MySQL</code></p>
+  </section>
+
+  <!-- 20 -->
+  <section class="card" id="t20">
+    <button class="check" title="Marcar como estudiado">✓</button>
+    <h2><span class="num">20</span> Open Source (Código abierto)</h2>
+    <p>Software cuyo código fuente está disponible para ser <strong>estudiado, modificado y distribuido</strong>.</p>
+    <p><span class="badge badge-green">Ejemplos:</span> Linux · Apache · Nginx · Caddy</p>
+  </section>
+
+  <!-- RESUMEN -->
+  <h2 style="color: var(--accent); margin: 2.5rem 0 0.5rem;">📌 Resumen de conceptos clave</h2>
+  <table>
+    <thead>
+      <tr><th>Término</th><th>Significado sencillo</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Event-driven</td><td>Servidor que responde a eventos y aprovecha mejor los recursos</td></tr>
+      <tr><td>TLS</td><td>Tecnología que cifra y protege HTTPS</td></tr>
+      <tr><td>Reverse proxy</td><td>Servidor intermediario que recibe usuarios y dirige tráfico</td></tr>
+      <tr><td>PHP-FPM</td><td>Programa que ejecuta PHP de forma eficiente</td></tr>
+      <tr><td>FastCGI</td><td>Protocolo para conectar servidor web con aplicaciones</td></tr>
+      <tr><td>Módulo</td><td>Extensión que añade funciones</td></tr>
+      <tr><td>Proceso</td><td>Programa ejecutándose</td></tr>
+      <tr><td>Hilo</td><td>Tarea dentro de un proceso</td></tr>
+      <tr><td>Worker</td><td>Proceso que atiende peticiones</td></tr>
+      <tr><td>Load Balancer</td><td>Reparte usuarios entre servidores</td></tr>
+      <tr><td>Microservicios</td><td>Aplicación dividida en servicios pequeños</td></tr>
+      <tr><td>API REST</td><td>Comunicación entre aplicaciones mediante HTTP</td></tr>
+      <tr><td>CMS</td><td>Herramienta para crear webs</td></tr>
+      <tr><td>Hosting compartido</td><td>Varias webs en el mismo servidor</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box success" style="margin-top: 2rem;">
+    ✨ <strong>Con este vocabulario puedes entender prácticamente cualquier documentación básica sobre Apache, Nginx, IIS y Caddy.</strong>
+  </div>
+
+</div>
+
+<footer>
+  Hecho para estudiar · Glosario de servidores web
+</footer>
+
+<button class="top-btn" id="topBtn" title="Volver arriba">↑</button>
+
+<script>
+  // Botón "volver arriba"
+  const topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', () => {
+    topBtn.classList.toggle('show', window.scrollY > 400);
+  });
+  topBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Progreso de estudio (se guarda en localStorage)
+  const cards = document.querySelectorAll('.card');
+  const fill = document.getElementById('progressFill');
+  const label = document.getElementById('progressLabel');
+  const STORAGE_KEY = 'glosario-servidores-progreso';
+
+  let done = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+  function updateProgress() {
+    const total = cards.length;
+    const count = done.length;
+    const pct = total ? (count / total) * 100 : 0;
+    fill.style.width = pct + '%';
+    label.textContent = `${count} / ${total}`;
+  }
+
+  cards.forEach((card, i) => {
+    if (done.includes(i)) card.classList.add('done');
+
+    const btn = card.querySelector('.check');
+    if (btn) {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (done.includes(i)) {
+          done = done.filter(x => x !== i);
+          card.classList.remove('done');
+        } else {
+          done.push(i);
+          card.classList.add('done');
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(done));
+        updateProgress();
+      });
+    }
+  });
+
+  updateProgress();
+</script>
+
+</body>
+</html>

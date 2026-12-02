@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Adivinanza</title>
+</head>
+<body>
+    <h1>Piensa en un numero del 1 al 10 y veremos si aciertas</h1>
+
+    <!-- <form>: Etiqueta que crea un formulario HTML.
+    action: El archivo PHP al que se envían los datos.
+    method="get": Los datos viajarán en la URL -->
+    <form action="EJ_5_1_adivina.php" method="get">
+
+        <!-- <label>: Etiqueta descriptiva para el campo -->
+        <!-- <br>: Salto de línea -->
+        <label for="numero">Escribe tu número:</label><br><br> 
+
+        <!-- <input>: Campo de entrada de datos.
+             type="number": Solo permite números.
+             name="numero": Nombre del parámetro que se enviará por GET. -->
+        <input type="number" id="numero" name="numero" required>
+
+        <!-- <input type="submit">: Botón que envía el formulario -->
+        <input type="submit" value="Adivinar">
+
+    </form>
+
+    
+</body>
+</html>

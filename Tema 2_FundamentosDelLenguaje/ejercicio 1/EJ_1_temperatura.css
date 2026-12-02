@@ -1,0 +1,43 @@
+/* Estilos generales para la página */
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+/* Clase para limitar el ancho de la tabla */
+.maxWidth500 {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Estilo general para las celdas */
+.maxWidth500 td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Color melocotón para la columna del nombre de la caja */
+.peach {
+    background-color: #ffdab9; /* PeachPuff */
+    font-weight: bold;
+    color: #333;
+}
+
+/* Color amarillo para temperaturas "bajas" (menores que 4) */
+.yellow {
+    background-color: #fffacd; /* LemonChiffon */
+    color: #666;
+}
+
+/* Color verde para temperaturas "altas" (4 o más) */
+.green {
+    background-color: #98fb98; /* PaleGreen */
+    color: #006400;
+    font-weight: bold;
+}

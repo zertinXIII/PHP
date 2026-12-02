@@ -1,0 +1,78 @@
+/* Fondo y fuente general de la página */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Título de la página */
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+/* Un poco de diseño para el formulario */
+form {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    gap: 10px;
+    margin: 0 auto;          /* Centra el formulario en la página */
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Etiquetas de cada campo */
+label {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Campos de texto, email, contraseña, número y desplegables */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+/* Cuando haces clic dentro de un campo */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #4a90e2;
+}
+
+/* Botón de enviar */
+input[type="submit"],
+button {
+    padding: 10px;
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+/* Botón al pasar el ratón por encima */
+input[type="submit"]:hover,
+button:hover {
+    background-color: #357abd;
+}
+
+/* Estilo para los textos de error */
+.error {
+    color: red;
+    font-size: 0.9em;
+    margin-left: 10px;
+}

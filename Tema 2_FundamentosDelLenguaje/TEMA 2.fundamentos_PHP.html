@@ -1,0 +1,2507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tema 2 — Fundamentos de PHP paso a paso</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#fff; --text:#202735; --muted:#667085;
+  --primary:#5b5bd6; --primary2:#ececff; --border:#dfe3ea;
+  --code:#111827; --navy:#0f2744; --navy2:#1a3a5f; --navy3:#2b5382;
+  --accent:#7dd3fc; --output:#0a1a2e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#0f2744,#5b5bd6);color:white;padding:48px 20px}
+.hero{max-width:1150px;margin:auto}
+h1{font-size:2.4rem;line-height:1.15;margin:0 0 12px}
+h2{margin-top:0;color:#252550;border-bottom:2px solid var(--primary2);padding-bottom:8px}
+h3{color:#35355f;margin-top:30px}
+h4{margin:18px 0 8px;color:#4a4a7a}
+.container{max-width:1150px;margin:28px auto;padding:0 18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;margin:18px 0;box-shadow:0 4px 14px rgba(16,24,40,.04)}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--border);padding:10px 14px}
+nav .navin{max-width:1150px;margin:auto;display:flex;gap:8px;overflow:auto;white-space:nowrap}
+nav a{color:#34345d;text-decoration:none;padding:7px 10px;border-radius:8px;font-size:.9rem}
+nav a:hover{background:var(--primary2)}
+code{background:#f0f1f5;padding:2px 5px;border-radius:5px;font-family:Consolas,Monaco,monospace;font-size:.92em}
+pre{background:var(--code);color:#e5e7eb;padding:17px;border-radius:12px;overflow:auto;font-size:.9rem;line-height:1.55}
+pre code{background:none;padding:0;color:inherit}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left;vertical-align:top}
+th{background:#f1f2ff}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--primary2);color:#3535a0;font-size:.8rem;font-weight:700}
+.tip,.warning,.goal,.strategy,.why,.error-box,.variation,.mini,.paso-teoria{padding:14px 16px;border-radius:10px;margin:14px 0}
+.tip{background:#ecfdf3;border-left:4px solid #12b76a}
+.warning{background:#fffaeb;border-left:4px solid #f79009}
+.goal{background:#eef2ff;border-left:4px solid #6172f3}
+.strategy{background:#fef3f2;border-left:4px solid #f04438}
+.why{background:#eef6ff;border-left:4px solid #175cd3}
+.why strong{color:#175cd3}
+.error-box{background:#fef3f2;border-left:4px solid #d92d20}
+.error-box strong{color:#b42318}
+.files{background:#0f766e;border-left:4px solid #2dd4bf;border-radius:8px;padding:14px 16px;margin:12px 0;color:#ccfbf1;}
+.files strong{color:#5eead4;display:block;margin-bottom:6px;}
+.files code{background:rgba(45,212,191,.15);color:#5eead4;padding:2px 5px;border-radius:4px;}
+.files ul,.files ol{color:#ccfbf1;}
+.pattern{background:#faf5ff;border-left:4px solid #9333ea;border-radius:8px;padding:14px 16px;margin:14px 0}
+.pattern strong{color:#6b21a8;display:block;margin-bottom:6px}
+.mini{background:#f0fdfa;border-left:4px solid #14b8a6;border-radius:10px;padding:14px 18px;margin:14px 0}
+.mini > strong:first-child{color:#0f766e;display:block;margin-bottom:8px;font-size:1.02rem}
+.exercise{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#e2e8f0;border:1px solid var(--navy3);border-radius:14px;padding:22px 24px;margin:20px 0;box-shadow:0 8px 24px rgba(15,39,68,.25);}
+.exercise > strong:first-child{display:block;color:var(--accent);font-size:1.1rem;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid rgba(125,211,252,.3);}
+.exercise strong{color:var(--accent);}
+.exercise p{color:#cbd5e1;}
+.exercise ol,.exercise ul{color:#e2e8f0;padding-left:22px;}
+.exercise ol li,.exercise ul li{color:#e2e8f0;}
+.exercise code{background:rgba(125,211,252,.15);color:#7dd3fc;padding:2px 6px;border-radius:4px;}
+.exercise pre{background:#0a1a2e;border:1px solid rgba(125,211,252,.2);}
+.paso{background:rgba(255,255,255,.96);color:var(--text);border-left:4px solid var(--accent);padding:14px 16px;margin:12px 0;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+.paso strong{display:block;color:var(--navy);margin-bottom:6px;font-size:1rem;}
+.paso code{background:#eef2f7;color:#1e3a5f;padding:2px 5px;border-radius:4px;}
+.output{background:var(--output);border:1px solid rgba(125,211,252,.3);border-left:4px solid #4ade80;border-radius:8px;padding:12px 16px;margin:10px 0;font-family:Consolas,Monaco,monospace;font-size:.88rem;color:#86efac;white-space:pre-wrap;overflow-x:auto;}
+.output::before{content:"▶ Resultado esperado";display:block;color:#4ade80;font-family:Inter,sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.5px;margin-bottom:8px;text-transform:uppercase;}
+.solution{background:#111827;border:2px solid #4ade80;border-radius:8px;padding:0;margin:14px 0;overflow:hidden;}
+.solution .solution-title{background:#4ade80;color:#052e16;font-weight:700;padding:8px 14px;font-size:.85rem;letter-spacing:.5px;text-transform:uppercase;}
+.solution pre{margin:0;border-radius:0;background:#0a1a2e;}
+.solution.css{background:#111827;border:2px solid #38bdf8;}
+.solution.css .solution-title{background:#38bdf8;color:#0c4a6e;}
+.explain{background:#fffbea;border-left:4px solid #fbbf24;border-radius:8px;padding:14px 16px;margin:12px 0;color:#78350f;}
+.explain strong{display:block;margin-bottom:8px;color:#92400e;}
+.explain ul{padding-left:22px;margin:6px 0;}
+.explain li{margin:4px 0;}
+.explain code{background:rgba(251,191,36,.25);color:#78350f;padding:2px 6px;border-radius:4px;font-family:Consolas,Monaco,monospace;}
+.prep{background:#78350f;border-left:4px solid #fbbf24;border-radius:8px;padding:14px 16px;margin:12px 0;color:#fef3c7;}
+.prep strong{color:#fbbf24;display:block;margin-bottom:6px;}
+.prep code{background:rgba(251,191,36,.15);color:#fde68a;padding:2px 5px;border-radius:4px;}
+.prep ul,.prep ol{color:#fef3c7;}
+details{border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fff}
+summary{cursor:pointer;font-weight:700}
+.checklist label{display:block;margin:7px 0}
+.progress{height:12px;background:#e8eaf0;border-radius:20px;overflow:hidden}
+.progressbar{height:100%;width:0;background:var(--primary);transition:.2s}
+footer{padding:40px 18px;text-align:center;color:var(--muted)}
+.small{color:var(--muted);font-size:.92rem}
+.leccion{background:#f8fafc;border-left:4px solid #64748b;border-radius:10px;padding:16px 18px;margin:16px 0}
+.leccion strong:first-child{display:block;color:#334155;font-size:1.02rem;margin-bottom:8px}
+.paso-teoria{background:#eef2ff;border-left:4px solid #6366f1;border-radius:8px;padding:12px 16px;margin:10px 0}
+.paso-teoria strong{color:#3730a3}
+@media(max-width:800px){h1{font-size:1.9rem}}
+@media print{
+ nav,.no-print{display:none!important}
+ body{background:white}
+ .card{box-shadow:none;break-inside:avoid}
+ pre{white-space:pre-wrap}
+ .exercise{background:#0f2744!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hero">
+    <span class="badge">Tema 2 · Fundamentos de PHP</span>
+    <h1>De cero a los ejercicios del Tema 2</h1>
+    <p>Mini-ejercicios cortos para practicar <strong>variable a variable, bucle a bucle</strong>, y al final los 10 ejercicios del PDF resueltos con el patrón de <strong>página autoprocesada</strong>.</p>
+    <div class="goal"><strong>Cómo se usa:</strong> haz los <em>mini</em> en orden. Cuando los tengas claros, ataca los <em>ejercicios del PDF</em>. No saltes. Todo está pensado para que puedas hacerlo sin saber nada al principio.</div>
+  </div>
+</header>
+
+<nav class="no-print">
+<div class="navin">
+<a href="#mini-intro">Minis previos</a>
+<a href="#mini-sintaxis">Sintaxis</a>
+<a href="#mini-var">Variables</a>
+<a href="#mini-tipos">Tipos y conversión</a>
+<a href="#mini-op">Operadores</a>
+<a href="#mini-if">If / Switch</a>
+<a href="#mini-bucles">Bucles</a>
+<a href="#mini-arrays">Arrays</a>
+<a href="#mini-func">Funciones</a>
+<a href="#mini-isset">isset/empty/is_null</a>
+<a href="#mini-seg">Seguridad entradas</a>
+<a href="#mini-form">Formularios GET/POST</a>
+<a href="#mini-auto">Autoprocesada</a>
+<a href="#t2">Ejercicios del PDF</a>
+</div>
+</nav>
+
+<main class="container">
+
+<!-- ================================================ -->
+<!-- SECCIÓN 0 — INTRO -->
+<!-- ================================================ -->
+<section id="mini-intro" class="card">
+<h2>0. Antes de empezar</h2>
+
+<div class="leccion">
+<strong>¿Qué es PHP?</strong>
+<p>PHP es un lenguaje que se ejecuta en el <em>servidor</em>. El navegador nunca ve el código PHP; solo ve el <em>resultado</em> (normalmente HTML). Por eso decimos que PHP "genera" HTML.</p>
+</div>
+
+<div class="leccion">
+<strong>Estructura básica de cualquier archivo PHP</strong>
+<pre><code>&lt;?php
+// Código PHP aquí
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+    &lt;!-- HTML aquí --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul>
+<li>Todo lo que va entre <code>&lt;?php ... ?&gt;</code> lo ejecuta el servidor.</li>
+<li>Todo lo que va fuera, se envía tal cual al navegador (HTML).</li>
+<li>Se pueden mezclar: abrir <code>&lt;?php ?&gt;</code>, escribir HTML, volver a abrir… pero mejor hacerlo con orden.</li>
+</ul>
+</div>
+
+<div class="tip"><strong>Regla de oro:</strong> cada instrucción PHP termina en <code>;</code>. Si te olvidas, el intérprete se queja.</div>
+</section>
+
+<!-- ================================================ -->
+<!-- SECCIÓN 1 — SINTAXIS Y COMENTARIOS -->
+<!-- ================================================ -->
+<section id="mini-sintaxis" class="card">
+<h2>1. Sintaxis y comentarios</h2>
+
+<h3>Mini 1.1 · Hola mundo</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Imprimir un texto por pantalla.</p>
+<div class="files"><strong>Archivos</strong><ul><li><code>hola.php</code></li></ul></div>
+<div class="solution">
+<div class="solution-title">📄 hola.php</div>
+<pre><code>&lt;?php
+echo "Hola, mundo";
+?&gt;</code></pre>
+</div>
+<div class="output">Hola, mundo</div>
+<div class="explain">
+<strong>📚 Qué has aprendido</strong>
+<ul>
+<li><code>&lt;?php ... ?&gt;</code> — bloque PHP. El servidor lo ejecuta.</li>
+<li><code>echo</code> — imprime texto.</li>
+<li><code>;</code> — cada instrucción termina en punto y coma.</li>
+</ul>
+</div>
+</div>
+
+<h3>Mini 1.2 · Comentarios</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Saber escribir comentarios (no se ven en pantalla).</p>
+<div class="solution">
+<div class="solution-title">📄 comentarios.php</div>
+<pre><code>&lt;?php
+// Comentario de una línea
+
+/*
+   Comentario
+   de varias líneas
+*/
+
+echo "Hola"; // también aquí al final
+?&gt;
+
+&lt;!-- Comentario HTML, se ve en el código fuente del navegador --&gt;</code></pre>
+</div>
+<div class="explain">
+<strong>📚 Tipos de comentario</strong>
+<ul>
+<li><code>//</code> — una línea (PHP).</li>
+<li><code>/* ... */</code> — varias líneas (PHP).</li>
+<li><code>&lt;!-- ... --&gt;</code> — comentario HTML (viaja al navegador).</li>
+</ul>
+</div>
+</div>
+
+<h3>Mini 1.3 · Mayúsculas y minúsculas</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Entender qué es sensible a mayúsculas y qué no.</p>
+<div class="solution">
+<div class="solution-title">📄 mayusculas.php</div>
+<pre><code>&lt;?php
+ECHO "Hola";     // funciona: las palabras clave NO son sensibles
+echo "Hola";     // también
+
+$nombre = "Ana";
+echo $Nombre;    // ¡ERROR! $nombre y $Nombre son variables DISTINTAS
+?&gt;</code></pre>
+</div>
+<div class="warning"><strong>Regla:</strong> las palabras clave (<code>echo</code>, <code>if</code>, <code>for</code>…) dan igual en mayúsculas o minúsculas. Los <strong>nombres de variables</strong> NO: <code>$edad</code> y <code>$Edad</code> son distintas.</div>
+</div>
+
+<h3>Mini 1.4 · Espacios y saltos de línea</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Saber que PHP ignora los espacios, pero se usan para legibilidad.</p>
+<div class="solution">
+<div class="solution-title">📄 espacios.php</div>
+<pre><code>&lt;?php
+// Estas tres formas hacen lo mismo:
+$a=1+2;
+$a = 1 + 2;
+$a    =    1    +    2;
+?&gt;</code></pre>
+</div>
+</div>
+</section>
+
+<!-- ================================================ -->
+<!-- SECCIÓN 2 — VARIABLES -->
+<!-- ================================================ -->
+<section id="mini-var" class="card">
+<h2>2. Variables</h2>
+
+<h3>Mini 2.1 · Crear y usar variables</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Guardar datos y mostrarlos.</p>
+<div class="solution">
+<div class="solution-title">📄 variables.php</div>
+<pre><code>&lt;?php
+$nombre = "Ana";       // texto (string)
+$edad   = 22;          // entero (int)
+$altura = 1.68;        // decimal (float)
+$activo = true;        // booleano (bool)
+
+echo "Me llamo $nombre, tengo $edad años y mido $altura m";
+?&gt;</code></pre>
+</div>
+<div class="output">Me llamo Ana, tengo 22 años y mido 1.68 m</div>
+<div class="explain">
+<strong>📚 Reglas</strong>
+<ul>
+<li>Siempre empiezan por <code>$</code>.</li>
+<li>El siguiente carácter es letra o <code>_</code> (nunca número).</li>
+<li>No hace falta declarar el tipo, PHP lo deduce.</li>
+<li>Con comillas dobles <code>"..."</code> las variables se sustituyen dentro del texto.</li>
+<li>Con comillas simples <code>'...'</code> NO se sustituyen.</li>
+</ul>
+</div>
+</div>
+
+<h3>Mini 2.2 · Comillas simples vs dobles</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Ver la diferencia entre <code>' '</code> y <code>" "</code>.</p>
+<div class="solution">
+<div class="solution-title">📄 comillas.php</div>
+<pre><code>&lt;?php
+$nombre = "Ana";
+
+echo 'Hola $nombre';   // Hola $nombre   (no sustituye)
+echo "&lt;br&gt;";
+echo "Hola $nombre";   // Hola Ana       (sí sustituye)
+?&gt;</code></pre>
+</div>
+<div class="explain">
+<strong>📚 Cuándo usar cada una</strong>
+<ul>
+<li>Comillas <strong>dobles</strong> → si quieres que sustituya variables.</li>
+<li>Comillas <strong>simples</strong> → si el texto es literal (más rápido y menos sorpresas).</li>
+</ul>
+</div>
+</div>
+
+<h3>Mini 2.3 · Asignación por valor y por referencia</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Ver la diferencia entre <code>=</code> y <code>=&amp;</code>.</p>
+<div class="solution">
+<div class="solution-title">📄 referencia.php</div>
+<pre><code>&lt;?php
+$a = 5;
+$b = $a;         // copia el VALOR
+$b = 10;         // cambio $b, pero $a NO cambia
+echo "a=$a, b=$b";    // a=5, b=10
+
+echo "&lt;br&gt;";
+
+$c = 5;
+$d =&amp; $c;        // copia la REFERENCIA (apunta al mismo sitio)
+$d = 10;         // ahora $c también vale 10
+echo "c=$c, d=$d";    // c=10, d=10
+?&gt;</code></pre>
+</div>
+<div class="warning">El <code>=&amp;</code> no se usa casi nunca. Solo saber que existe.</div>
+</div>
+</section>
+
+<!-- ================================================ -->
+<!-- SECCIÓN 3 — TIPOS DE DATOS -->
+<!-- ================================================ -->
+<section id="mini-tipos" class="card">
+<h2>3. Tipos de datos y conversión</h2>
+
+<h3>Mini 3.1 · Los tipos básicos</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Reconocer los 4 tipos escalares.</p>
+<div class="solution">
+<div class="solution-title">📄 tipos.php</div>
+<pre><code>&lt;?php
+$boleano = true;              // bool
+$entero  = 42;                // int
+$decimal = 3.14;              // float
+$texto   = "hola";            // string
+
+var_dump($boleano);
+var_dump($entero);
+var_dump($decimal);
+var_dump($texto);
+?&gt;</code></pre>
+</div>
+<div class="explain">
+<strong>📚 <code>var_dump()</code></strong>
+<p>Muestra el tipo y el valor de una variable. Muy útil para depurar.</p>
+</div>
+</div>
+
+<h3>Mini 3.2 · Funciones <code>is_*</code></h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Comprobar el tipo de una variable.</p>
+<div class="solution">
+<div class="solution-title">📄 is_tipos.php</div>
+<pre><code>&lt;?php
+$a = 5;
+$b = "hola";
+$c = 3.14;
+$d = true;
+$e = null;
+
+var_dump(is_int($a));       // true
+var_dump(is_string($b));    // true
+var_dump(is_float($c));     // true
+var_dump(is_bool($d));      // true
+var_dump(is_null($e));      // true
+?&gt;</code></pre>
+</div>
+<div class="explain">
+<strong>📚 Família <code>is_*</code></strong>
+<ul>
+<li><code>is_int()</code> — ¿es entero?</li>
+<li><code>is_float()</code> — ¿es decimal?</li>
+<li><code>is_string()</code> — ¿es cadena?</li>
+<li><code>is_bool()</code> — ¿es booleano?</li>
+<li><code>is_array()</code> — ¿es array?</li>
+<li><code>is_null()</code> — ¿es null?</li>
+<li><code>is_numeric()</code> — ¿es un número (int o float, o texto numérico)?</li>
+</ul>
+</div>
+</div>
+
+<h3>Mini 3.3 · Conversión de tipos (casting)</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Forzar el tipo de un valor.</p>
+<div class="solution">
+<div class="solution-title">📄 casting.php</div>
+<pre><code>&lt;?php
+$a = "42abc";
+$b = (int)$a;      // 42
+echo $b;
+echo "&lt;br&gt;";
+
+$c = "3.14";
+$d = (float)$c;    // 3.14
+echo $d;
+echo "&lt;br&gt;";
+
+$e = 0;
+$f = (bool)$e;     // false
+var_dump($f);
+?&gt;</code></pre>
+</div>
+<div class="explain">
+<strong>📚 Reglas rápidas</strong>
+<ul>
+<li><code>(int)"42abc"</code> → 42 (coge lo que puede)</li>
+<li><code>(int)"abc"</code> → 0 (no hay número)</li>
+<li><code>(bool)0</code> → false</li>
+<li><code>(bool)""</code> → false</li>
+<li><code>(bool)"0"</code> → false</li>
+<li>Todo lo demás → true</li>
+</ul>
+</div>
+</div>
+
+<h3>Mini 3.4 · Valores "falsey" (los que se evalúan como falso)</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Saber qué valores cuentan como false.</p>
+<div class="output">false
+0
+0.0
+""
+"0"
+[]
+null</div>
+<div class="tip"><strong>Truco:</strong> cuando hagas <code>if ($variable) { ... }</code>, PHP lo evaluará como falso si la variable es <em>cualquiera</em> de los valores de arriba.</div>
+</div>
+</section>
+
+<!-- ================================================ -->
+<!-- SECCIÓN 4 — OPERADORES -->
+<!-- ================================================ -->
+<section id="mini-op" class="card">
+<h2>4. Operadores</h2>
+
+<h3>Mini 4.1 · Aritméticos</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Sumar, restar, multiplicar, dividir, resto.</p>
+<div class="solution">
+<div class="solution-title">📄 aritmeticos.php</div>
+<pre><code>&lt;?php
+$a = 10;
+$b = 3;
+
+echo $a + $b;      // 13   suma
+echo "&lt;br&gt;";
+echo $a - $b;      // 7    resta
+echo "&lt;br&gt;";
+echo $a * $b;      // 30   multiplicación
+echo "&lt;br&gt;";
+echo $a / $b;      // 3.3333 división
+echo "&lt;br&gt;";
+echo $a % $b;      // 1    módulo (resto)
+echo "&lt;br&gt;";
+echo $a ** 2;      // 100  potencia
+?&gt;</code></pre>
+</div>
+<div class="explain">
+<strong>📚 El módulo <code>%</code></strong>
+<p>Devuelve el resto de la división entera. Muy útil: sirve para saber si un número es par (<code>% 2 == 0</code>), si es múltiplo de 7, etc.</p>
+</div>
+</div>
+
+<h3>Mini 4.2 · Comparación</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Comparar valores. ¡Cuidado con <code>==</code> vs <code>===</code>!</p>
+<div class="solution">
+<div class="solution-title">📄 comparacion.php</div>
+<pre><code>&lt;?php
+var_dump(5 == 5);      // true
+var_dump(5 === 5);     // true
+var_dump(5 == "5");    // true  (solo compara valores)
+var_dump(5 === "5");   // false (¡también compara el tipo!)
+var_dump(5 != 3);      // true
+var_dump(5 !== "5");   // true
+var_dump(5 > 3);       // true
+var_dump(5 <= 3);      // false
+?&gt;</code></pre>
+</div>
+<div class="warning"><strong>Regla de oro:</strong> usa <code>===</code> siempre. Evita sorpresas como <code>0 == ""</code> que también es true.</div>
+</div>
+
+<h3>Mini 4.3 · Lógicos</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Combinar condiciones.</p>
+<div class="solution">
+<div class="solution-title">📄 logicos.php</div>
+<pre><code>&lt;?php
+$edad = 20;
+$tieneCarnet = true;
+
+// AND: las dos deben cumplirse
+if ($edad &gt;= 18 &amp;&amp; $tieneCarnet) {
+    echo "Puede conducir";
+}
+
+// OR: al menos una debe cumplirse
+if ($edad &lt; 18 || $tieneCarnet) {
+    echo "Caso raro";
+}
+
+// NOT: negar
+if (!$tieneCarnet) {
+    echo "No tiene carnet";
+}
+?&gt;</code></pre>
+</div>
+</div>
+
+<h3>Mini 4.4 · Concatenación con <code>.</code></h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Unir cadenas.</p>
+<div class="solution">
+<div class="solution-title">📄 concatenar.php</div>
+<pre><code>&lt;?php
+$nombre = "Ana";
+$saludo = "Hola, " . $nombre . "!";
+echo $saludo;
+echo "&lt;br&gt;";
+
+// Operador .=  (concatenar y asignar)
+$frase = "Hola";
+$frase .= " mundo";
+$frase .= "!";
+echo $frase;      // Hola mundo!
+?&gt;</code></pre>
+</div>
+</div>
+
+<h3>Mini 4.5 · Asignación con operador</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Atajos para modificar una variable.</p>
+<div class="solution">
+<div class="solution-title">📄 asignacion.php</div>
+<pre><code>&lt;?php
+$a = 10;
+$a += 5;    // $a = $a + 5 = 15
+$a -= 3;    // $a = $a - 3 = 12
+$a *= 2;    // $a = $a * 2 = 24
+$a /= 4;    // $a = $a / 4 = 6
+echo $a;    // 6
+?&gt;</code></pre>
+</div>
+</div>
+</section>
+
+<!-- ================================================ -->
+<!-- SECCIÓN 5 — IF y SWITCH -->
+<!-- ================================================ -->
+<section id="mini-if" class="card">
+<h2>5. Condicionales: if y switch</h2>
+
+<h3>Mini 5.1 · if básico</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Tomar decisiones.</p>
+<div class="solution">
+<div class="solution-title">📄 if.php</div>
+<pre><code>&lt;?php
+$nota = 7;
+
+if ($nota &gt;= 9) {
+    echo "Sobresaliente";
+} elseif ($nota &gt;= 7) {
+    echo "Notable";
+} elseif ($nota &gt;= 5) {
+    echo "Aprobado";
+} else {
+    echo "Suspenso";
+}
+?&gt;</code></pre>
+</div>
+<div class="output">Notable</div>
+</div>
+
+<h3>Mini 5.2 · Operador ternario (solo saber que existe)</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Conocer la forma corta del if/else. Pero en esta guía lo evitamos para no liarnos.</p>
+<div class="solution">
+<div class="solution-title">📄 ternario.php</div>
+<pre><code>&lt;?php
+$edad = 20;
+
+// Forma ternaria (corta):
+$mensaje = ($edad &gt;= 18) ? "Mayor" : "Menor";
+echo $mensaje;
+
+// Forma larga (equivalente, la preferida):
+if ($edad &gt;= 18) {
+    $mensaje = "Mayor";
+} else {
+    $mensaje = "Menor";
+}
+echo $mensaje;
+?&gt;</code></pre>
+</div>
+<div class="tip"><strong>En esta guía</strong> siempre usamos la forma larga con <code>if/else</code>: es más fácil de leer y de explicar.</div>
+</div>
+
+<h3>Mini 5.3 · switch</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Sustituir cadenas de <code>if</code> cuando comparas el mismo valor con varios casos.</p>
+<div class="solution">
+<div class="solution-title">📄 switch.php</div>
+<pre><code>&lt;?php
+$dia = "lunes";
+
+switch ($dia) {
+    case "lunes":
+    case "martes":
+        echo "Principio de semana";
+        break;
+    case "sabado":
+    case "domingo":
+        echo "Fin de semana";
+        break;
+    default:
+        echo "Día normal";
+}
+?&gt;</code></pre>
+</div>
+<div class="explain">
+<strong>📚 Anatomía</strong>
+<ul>
+<li><code>switch($x)</code> — evalúa una variable.</li>
+<li><code>case valor:</code> — si coincide, ejecuta su bloque.</li>
+<li><code>break;</code> — termina el switch. Sin él, seguiría ejecutando los siguientes <code>case</code>.</li>
+<li><code>default:</code> — si no coincide ninguno.</li>
+<li>Varios <code>case</code> seguidos sin <code>break</code> comparten el mismo bloque.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ================================================ -->
+<!-- SECCIÓN 6 — BUCLES -->
+<!-- ================================================ -->
+<section id="mini-bucles" class="card">
+<h2>6. Bucles</h2>
+
+<h3>Mini 6.1 · for</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Repetir un número conocido de veces.</p>
+<div class="solution">
+<div class="solution-title">📄 for.php</div>
+<pre><code>&lt;?php
+for ($i = 1; $i &lt;= 5; $i++) {
+    echo "Número $i&lt;br&gt;";
+}
+?&gt;</code></pre>
+</div>
+<div class="output">Número 1
+Número 2
+Número 3
+Número 4
+Número 5</div>
+<div class="explain">
+<strong>📚 Anatomía del <code>for</code></strong>
+<ul>
+<li>1ª parte: <code>$i = 1</code> → inicialización, se ejecuta UNA vez al principio.</li>
+<li>2ª parte: <code>$i &lt;= 5</code> → condición, se comprueba ANTES de cada vuelta.</li>
+<li>3ª parte: <code>$i++</code> → incremento, se ejecuta AL FINAL de cada vuelta.</li>
+</ul>
+</div>
+</div>
+
+<h3>Mini 6.2 · while</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Repetir mientras se cumpla una condición.</p>
+<div class="solution">
+<div class="solution-title">📄 while.php</div>
+<pre><code>&lt;?php
+$i = 1;
+while ($i &lt;= 5) {
+    echo "Vuelta $i&lt;br&gt;";
+    $i++;
+}
+?&gt;</code></pre>
+</div>
+<div class="warning"><strong>Cuidado:</strong> si te olvidas de <code>$i++</code>, el bucle nunca termina. Es el error más típico.</div>
+</div>
+
+<h3>Mini 6.3 · do-while</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Como el while, pero se ejecuta <strong>al menos una vez</strong>.</p>
+<div class="solution">
+<div class="solution-title">📄 do_while.php</div>
+<pre><code>&lt;?php
+$i = 100;
+do {
+    echo "Se ejecuta al menos una vez&lt;br&gt;";
+    $i++;
+} while ($i &lt;= 5);
+?&gt;</code></pre>
+</div>
+<div class="explain">
+<strong>📚 Diferencia con while</strong>
+<ul>
+<li><code>while</code> comprueba la condición ANTES. Si es falsa al principio, no entra nunca.</li>
+<li><code>do-while</code> comprueba DESPUÉS. Siempre entra al menos una vez.</li>
+</ul>
+</div>
+</div>
+
+<h3>Mini 6.4 · break y continue</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Saber cómo salir o saltar dentro de un bucle.</p>
+<div class="solution">
+<div class="solution-title">📄 break_continue.php</div>
+<pre><code>&lt;?php
+// break: corta el bucle del todo
+for ($i = 1; $i &lt;= 10; $i++) {
+    if ($i == 5) {
+        break;   // cuando $i valga 5, salimos del for
+    }
+    echo "$i ";
+}
+// Salida: 1 2 3 4
+
+echo "&lt;br&gt;";
+
+// continue: salta esta vuelta y pasa a la siguiente
+for ($i = 1; $i &lt;= 10; $i++) {
+    if ($i == 5) {
+        continue;   // cuando $i valga 5, no imprime y sigue
+    }
+    echo "$i ";
+}
+// Salida: 1 2 3 4 6 7 8 9 10
+?&gt;</code></pre>
+</div>
+</div>
+
+<h3>Mini 6.5 · Bucles anidados</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Un bucle dentro de otro. Muy útil con tablas.</p>
+<div class="solution">
+<div class="solution-title">📄 anidados.php</div>
+<pre><code>&lt;?php
+for ($fila = 1; $fila &lt;= 3; $fila++) {
+    for ($col = 1; $col &lt;= 3; $col++) {
+        echo "($fila,$col) ";
+    }
+    echo "&lt;br&gt;";
+}
+?&gt;</code></pre>
+</div>
+<div class="output">(1,1) (1,2) (1,3)
+(2,1) (2,2) (2,3)
+(3,1) (3,2) (3,3)</div>
+</div>
+</section>
+
+<!-- ================================================ -->
+<!-- SECCIÓN 7 — ARRAYS -->
+<!-- ================================================ -->
+<section id="mini-arrays" class="card">
+<h2>7. Arrays</h2>
+
+<h3>Mini 7.1 · Array indexado</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Guardar varios valores y acceder por posición.</p>
+<div class="solution">
+<div class="solution-title">📄 array_indexado.php</div>
+<pre><code>&lt;?php
+$frutas = array("manzana", "pera", "plátano");
+// Equivalente: $frutas = ["manzana", "pera", "plátano"];
+
+echo $frutas[0];    // manzana
+echo "&lt;br&gt;";
+echo $frutas[2];    // plátano
+echo "&lt;br&gt;";
+echo count($frutas); // 3
+?&gt;</code></pre>
+</div>
+<div class="explain">
+<strong>📚 Claves</strong>
+<ul>
+<li>Los índices empiezan en <strong>0</strong>.</li>
+<li><code>count($array)</code> — cuántos elementos tiene.</li>
+<li>Ambas formas de declararlo son válidas: <code>array(...)</code> y <code>[...]</code>.</li>
+</ul>
+</div>
+</div>
+
+<h3>Mini 7.2 · Array asociativo</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Usar textos como claves.</p>
+<div class="solution">
+<div class="solution-title">📄 array_asociativo.php</div>
+<pre><code>&lt;?php
+$persona = array(
+    "nombre" =&gt; "Ana",
+    "edad"   =&gt; 22,
+    "pelo"   =&gt; "moreno"
+);
+
+echo $persona["nombre"];    // Ana
+echo "&lt;br&gt;";
+echo $persona["edad"];      // 22
+?&gt;</code></pre>
+</div>
+</div>
+
+<h3>Mini 7.3 · Añadir elementos</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Meter nuevos valores en un array.</p>
+<div class="solution">
+<div class="solution-title">📄 anadir.php</div>
+<pre><code>&lt;?php
+$frutas = array("manzana", "pera");
+
+$frutas[] = "plátano";          // añade al final (índice 2)
+$frutas["color"] = "amarillo";  // añade clave "color"
+
+print_r($frutas);
+?&gt;</code></pre>
+</div>
+<div class="explain">
+<strong>📚 <code>print_r()</code></strong>
+<p>Muestra el contenido completo de un array de forma legible. Con <code>echo</code> no se puede ver un array entero.</p>
+</div>
+</div>
+
+<h3>Mini 7.4 · Recorrer con foreach (solo valores)</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Recorrer un array cuando solo te interesan los valores.</p>
+<div class="solution">
+<div class="solution-title">📄 foreach_valores.php</div>
+<pre><code>&lt;?php
+$frutas = array("manzana", "pera", "plátano");
+
+foreach ($frutas as $fruta) {
+    echo $fruta . "&lt;br&gt;";
+}
+?&gt;</code></pre>
+</div>
+<div class="output">manzana
+pera
+plátano</div>
+<div class="explain">
+<strong>📚 Cómo leerlo</strong>
+<p><code>foreach ($array as $valor)</code> significa: "recorre <code>$array</code>. En cada vuelta, mete el elemento actual en <code>$valor</code>".</p>
+</div>
+</div>
+
+<h3>Mini 7.5 · Recorrer con foreach (clave y valor)</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Cuando además del valor necesitas la clave.</p>
+<div class="solution">
+<div class="solution-title">📄 foreach_clave_valor.php</div>
+<pre><code>&lt;?php
+$persona = array(
+    "nombre" =&gt; "Ana",
+    "edad"   =&gt; 22,
+    "pelo"   =&gt; "moreno"
+);
+
+foreach ($persona as $clave =&gt; $valor) {
+    echo "$clave: $valor&lt;br&gt;";
+}
+?&gt;</code></pre>
+</div>
+<div class="output">nombre: Ana
+edad: 22
+pelo: moreno</div>
+</div>
+
+<h3>Mini 7.6 · Array multidimensional (array de arrays)</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Guardar un array dentro de otro.</p>
+<div class="solution">
+<div class="solution-title">📄 multidimensional.php</div>
+<pre><code>&lt;?php
+$alumnos = array(
+    "1001" =&gt; array("nombre" =&gt; "Ana",   "nota" =&gt; 8),
+    "1002" =&gt; array("nombre" =&gt; "Luis",  "nota" =&gt; 6),
+    "1003" =&gt; array("nombre" =&gt; "María", "nota" =&gt; 9),
+);
+
+echo $alumnos["1001"]["nombre"];   // Ana
+echo "&lt;br&gt;";
+echo $alumnos["1003"]["nota"];     // 9
+?&gt;</code></pre>
+</div>
+<div class="explain">
+<strong>📚 Doble corchete</strong>
+<ul>
+<li><code>$alumnos["1001"]</code> — devuelve el array interno.</li>
+<li><code>$alumnos["1001"]["nombre"]</code> — accede a un valor dentro del array interno.</li>
+</ul>
+</div>
+</div>
+
+<h3>Mini 7.7 · Recorrer un array multidimensional</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Dos <code>foreach</code> anidados.</p>
+<div class="solution">
+<div class="solution-title">📄 multi_foreach.php</div>
+<pre><code>&lt;?php
+$cajas = array(
+    "Caja_1" =&gt; array(1, 2, 3),
+    "Caja_2" =&gt; array(4, 5, 6),
+);
+
+foreach ($cajas as $nombre_caja =&gt; $temperaturas) {
+    echo "Caja: $nombre_caja&lt;br&gt;";
+    foreach ($temperaturas as $t) {
+        echo "  - Temperatura: $t&lt;br&gt;";
+    }
+}
+?&gt;</code></pre>
+</div>
+<div class="explain">
+<strong>📚 Cómo leerlo</strong>
+<ul>
+<li><code>foreach ($cajas as $nombre_caja =&gt; $temperaturas)</code> — recorre las cajas. En cada vuelta, <code>$nombre_caja</code> es la clave ("Caja_1"), <code>$temperaturas</code> es el array interno.</li>
+<li>Dentro, otro <code>foreach</code> recorre el array interno temperatura a temperatura.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ================================================ -->
+<!-- SECCIÓN 8 — FUNCIONES -->
+<!-- ================================================ -->
+<section id="mini-func" class="card">
+<h2>8. Funciones</h2>
+
+<h3>Mini 8.1 · Función básica</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Agrupar código para reutilizarlo.</p>
+<div class="solution">
+<div class="solution-title">📄 funcion1.php</div>
+<pre><code>&lt;?php
+function saludar($nombre) {
+    return "Hola, $nombre";
+}
+
+echo saludar("Ana");    // Hola, Ana
+echo "&lt;br&gt;";
+echo saludar("Luis");   // Hola, Luis
+?&gt;</code></pre>
+</div>
+<div class="explain">
+<strong>📚 Anatomía</strong>
+<ul>
+<li><code>function nombre($parametros) { ... }</code> — define la función.</li>
+<li><code>return</code> — devuelve un valor a quien la llamó.</li>
+<li>El parámetro <code>$nombre</code> solo existe dentro de la función.</li>
+</ul>
+</div>
+</div>
+
+<h3>Mini 8.2 · Función con varios parámetros</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Pasar más de un dato.</p>
+<div class="solution">
+<div class="solution-title">📄 funcion2.php</div>
+<pre><code>&lt;?php
+function sumar($a, $b) {
+    return $a + $b;
+}
+
+echo sumar(3, 4);      // 7
+echo "&lt;br&gt;";
+echo sumar(10, 20);    // 30
+?&gt;</code></pre>
+</div>
+</div>
+
+<h3>Mini 8.3 · Función sin <code>return</code></h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Una función también puede no devolver nada.</p>
+<div class="solution">
+<div class="solution-title">📄 funcion3.php</div>
+<pre><code>&lt;?php
+function saludar($nombre) {
+    echo "Hola, $nombre";
+    // sin return
+}
+
+saludar("Ana");
+?&gt;</code></pre>
+</div>
+<div class="tip">Si una función no devuelve nada, devuelve <code>null</code> por defecto.</div>
+</div>
+
+<h3>Mini 8.4 · Tipos en parámetros y en el <code>return</code></h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Forzar el tipo de lo que entra y de lo que sale.</p>
+<div class="solution">
+<div class="solution-title">📄 funcion4.php</div>
+<pre><code>&lt;?php
+function sumar(int $a, int $b): int {
+    return $a + $b;
+}
+
+echo sumar(3, 4);      // 7
+?&gt;</code></pre>
+</div>
+</div>
+</section>
+
+<!-- ================================================ -->
+<!-- SECCIÓN 9 — isset / empty / is_null -->
+<!-- ================================================ -->
+<section id="mini-isset" class="card">
+<h2>9. <code>isset()</code>, <code>empty()</code> y <code>is_null()</code></h2>
+
+<div class="leccion">
+<strong>Para qué sirven</strong>
+<p>Cuando recibes datos de un formulario, nunca sabes si realmente han llegado. Estas tres funciones sirven para comprobarlo.</p>
+<table>
+<tr><th>Función</th><th>Devuelve <code>true</code> si...</th></tr>
+<tr><td><code>isset($v)</code></td><td>La variable existe y NO vale <code>null</code>.</td></tr>
+<tr><td><code>empty($v)</code></td><td>La variable vale <code>0</code>, <code>""</code>, <code>null</code>, <code>false</code>, <code>[]</code>… ("falsey").</td></tr>
+<tr><td><code>is_null($v)</code></td><td>Solo si la variable vale exactamente <code>null</code>.</td></tr>
+</table>
+</div>
+
+<h3>Mini 9.1 · Ver la diferencia</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Comparar los tres casos.</p>
+<div class="solution">
+<div class="solution-title">📄 isset_empty.php</div>
+<pre><code>&lt;?php
+$vacio  = "";
+$nulo   = null;
+$cero   = 0;
+
+echo "isset(\$vacio): ";
+var_dump(isset($vacio));       // true  (existe y no es null)
+echo "&lt;br&gt;";
+
+echo "empty(\$vacio): ";
+var_dump(empty($vacio));       // true  (cadena vacía = falsey)
+echo "&lt;br&gt;";
+
+echo "is_null(\$nulo): ";
+var_dump(is_null($nulo));      // true  (es exactamente null)
+echo "&lt;br&gt;";
+
+echo "empty(\$cero): ";
+var_dump(empty($cero));        // true  (el 0 es falsey)
+echo "&lt;br&gt;";
+
+echo "isset(\$noExiste): ";
+var_dump(isset($noExiste));    // false (¡ni siquiera existe!)
+?&gt;</code></pre>
+</div>
+</div>
+
+<h3>Mini 9.2 · Uso típico: campo de formulario</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Comprobar si el usuario ha rellenado un campo.</p>
+<div class="solution">
+<div class="solution-title">📄 uso_isset.php</div>
+<pre><code>&lt;?php
+// Supongamos que llega de un formulario
+$nombre = $_POST["nombre"] ?? "";   // si no llegó, queda vacío
+
+if (empty($nombre)) {
+    echo "No has escrito nada";
+} else {
+    echo "Hola, $nombre";
+}
+?&gt;</code></pre>
+</div>
+<div class="explain">
+<strong>📚 El operador <code>??</code> (null coalescing)</strong>
+<p><code>$x = $_POST["nombre"] ?? "valor por defecto";</code></p>
+<p>Significa: "si <code>$_POST["nombre"]</code> existe, dame su valor. Si no existe, dame el valor por defecto".</p>
+</div>
+</div>
+
+<h3>Mini 9.3 · <code>unset()</code></h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Borrar una variable.</p>
+<div class="solution">
+<div class="solution-title">📄 unset.php</div>
+<pre><code>&lt;?php
+$a = 5;
+unset($a);
+echo isset($a);   // vacío: la variable ya no existe
+?&gt;</code></pre>
+</div>
+</div>
+</section>
+
+<!-- ================================================ -->
+<!-- SECCIÓN 10 — SEGURIDAD DE ENTRADAS -->
+<!-- ================================================ -->
+<section id="mini-seg" class="card">
+<h2>10. Seguridad de entradas</h2>
+
+<div class="leccion">
+<strong>Por qué hay que limpiar las entradas</strong>
+<p>Cuando un formulario envía datos, un usuario malintencionado puede meter código HTML o JavaScript. Si lo pintamos tal cual, lo ejecuta el navegador.</p>
+</div>
+
+<h3>Mini 10.1 · <code>strip_tags()</code></h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Eliminar etiquetas HTML del texto que llega.</p>
+<div class="solution">
+<div class="solution-title">📄 strip_tags.php</div>
+<pre><code>&lt;?php
+$entrada = "Hola &lt;script&gt;alert('peligro')&lt;/script&gt; mundo";
+$limpio  = strip_tags($entrada);
+
+echo $limpio;    // Hola alert('peligro') mundo
+?&gt;</code></pre>
+</div>
+</div>
+
+<h3>Mini 10.2 · <code>htmlspecialchars()</code></h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Convertir caracteres peligrosos en entidades HTML seguras.</p>
+<div class="solution">
+<div class="solution-title">📄 htmlspecialchars.php</div>
+<pre><code>&lt;?php
+$entrada = "&lt;script&gt;alert('peligro')&lt;/script&gt;";
+$seguro  = htmlspecialchars($entrada, ENT_QUOTES, "UTF-8");
+
+echo $seguro;
+// Salida: &amp;lt;script&amp;gt;alert(&amp;#039;peligro&amp;#039;)&amp;lt;/script&amp;gt;
+?&gt;</code></pre>
+</div>
+<div class="explain">
+<strong>📚 Qué convierte</strong>
+<ul>
+<li><code>&lt;</code> → <code>&amp;lt;</code></li>
+<li><code>&gt;</code> → <code>&amp;gt;</code></li>
+<li><code>"</code> → <code>&amp;quot;</code></li>
+<li><code>'</code> → <code>&amp;#039;</code></li>
+<li><code>&amp;</code> → <code>&amp;amp;</code></li>
+</ul>
+<p>El navegador lo muestra como texto literal, no como código.</p>
+</div>
+</div>
+
+<h3>Mini 10.3 · <code>filter_var()</code></h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Validar si un valor es del tipo esperado.</p>
+<div class="solution">
+<div class="solution-title">📄 filter_var.php</div>
+<pre><code>&lt;?php
+var_dump(filter_var("123", FILTER_VALIDATE_INT));       // 123
+var_dump(filter_var("abc", FILTER_VALIDATE_INT));       // false
+var_dump(filter_var("a@b.com", FILTER_VALIDATE_EMAIL)); // a@b.com
+var_dump(filter_var("noesemail", FILTER_VALIDATE_EMAIL));// false
+?&gt;</code></pre>
+</div>
+<div class="explain">
+<strong>📚 Filtros útiles</strong>
+<ul>
+<li><code>FILTER_VALIDATE_INT</code> — entero.</li>
+<li><code>FILTER_VALIDATE_FLOAT</code> — decimal.</li>
+<li><code>FILTER_VALIDATE_EMAIL</code> — email.</li>
+<li><code>FILTER_VALIDATE_URL</code> — URL.</li>
+<li><code>FILTER_VALIDATE_IP</code> — IP.</li>
+<li><code>FILTER_VALIDATE_BOOLEAN</code> — booleano.</li>
+</ul>
+</div>
+</div>
+
+<h3>Mini 10.4 · Combinar todo</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>La cadena típica de limpieza.</p>
+<div class="solution">
+<div class="solution-title">📄 limpieza.php</div>
+<pre><code>&lt;?php
+$entrada = "  &lt;b&gt;Hola&lt;/b&gt; mundo  ";
+
+$limpio = trim($entrada);                             // quita espacios
+$limpio = strip_tags($limpio);                        // quita etiquetas
+$limpio = htmlspecialchars($limpio, ENT_QUOTES, "UTF-8");
+
+echo $limpio;    // Hola mundo
+?&gt;</code></pre>
+</div>
+<div class="tip"><strong>Orden típico:</strong> <code>trim</code> → <code>strip_tags</code> → <code>htmlspecialchars</code>.</div>
+</div>
+</section>
+
+<!-- ================================================ -->
+<!-- SECCIÓN 11 — FORMULARIOS -->
+<!-- ================================================ -->
+<section id="mini-form" class="card">
+<h2>11. Formularios: GET y POST</h2>
+
+<div class="leccion">
+<strong>Las superglobales</strong>
+<p>Cuando el usuario envía un formulario, los datos llegan a PHP en unas variables especiales llamadas <em>superglobales</em>:</p>
+<ul>
+<li><code>$_GET</code> — datos enviados por GET (van en la URL).</li>
+<li><code>$_POST</code> — datos enviados por POST (van en el cuerpo de la petición).</li>
+<li><code>$_REQUEST</code> — mezcla de GET, POST y cookies.</li>
+</ul>
+<p>Son <strong>arrays asociativos</strong>: la clave es el <code>name</code> del input, el valor es lo que escribió el usuario.</p>
+</div>
+
+<h3>Mini 11.1 · Recibir un dato por GET</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Leer un parámetro que viene en la URL.</p>
+<div class="solution">
+<div class="solution-title">📄 mini_get.php</div>
+<pre><code>&lt;?php
+$nombre = $_GET["nombre"] ?? "(sin nombre)";
+echo "Hola, " . htmlspecialchars($nombre);
+?&gt;</code></pre>
+</div>
+<div class="output">URL: mini_get.php?nombre=Ana
+→ Hola, Ana</div>
+</div>
+
+<h3>Mini 11.2 · Formulario con método GET</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Un formulario que envía datos por la URL.</p>
+<div class="solution">
+<div class="solution-title">📄 form_get.php</div>
+<pre><code>&lt;form action="" method="get"&gt;
+    &lt;label for="nombre"&gt;Tu nombre:&lt;/label&gt;
+    &lt;input type="text" id="nombre" name="nombre"&gt;
+    &lt;input type="submit" value="Enviar"&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_GET["nombre"])) {
+    echo "&lt;p&gt;Hola, " . htmlspecialchars($_GET["nombre"]) . "&lt;/p&gt;";
+}
+?&gt;</code></pre>
+</div>
+<div class="output">Al enviar, la URL se convierte en:
+form_get.php?nombre=Ana</div>
+</div>
+
+<h3>Mini 11.3 · Formulario con método POST</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Lo mismo pero con POST. Los datos NO se ven en la URL.</p>
+<div class="solution">
+<div class="solution-title">📄 form_post.php</div>
+<pre><code>&lt;form action="" method="post"&gt;
+    &lt;label for="nombre"&gt;Tu nombre:&lt;/label&gt;
+    &lt;input type="text" id="nombre" name="nombre"&gt;
+    &lt;input type="submit" value="Enviar"&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST["nombre"])) {
+    echo "&lt;p&gt;Hola, " . htmlspecialchars($_POST["nombre"]) . "&lt;/p&gt;";
+}
+?&gt;</code></pre>
+</div>
+</div>
+
+<h3>Mini 11.4 · Repoblado (mantener lo escrito)</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Que el usuario no pierda lo que había escrito si hay que reenviar.</p>
+<div class="solution">
+<div class="solution-title">📄 repoblar.php</div>
+<pre><code>&lt;form method="post"&gt;
+    &lt;input type="text" name="nombre"
+           value="&lt;?= htmlspecialchars($_POST['nombre'] ?? '') ?&gt;"&gt;
+    &lt;input type="submit" value="Enviar"&gt;
+&lt;/form&gt;</code></pre>
+</div>
+<div class="explain">
+<strong>📚 Cómo se lee</strong>
+<p><code>&lt;?= ... ?&gt;</code> es un atajo de <code>&lt;?php echo ... ?&gt;</code>. Se usa mucho dentro de HTML.</p>
+</div>
+</div>
+
+<h3>Mini 11.5 · Radios (solo uno)</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Varios radios con el mismo <code>name</code>.</p>
+<div class="solution">
+<div class="solution-title">📄 radios.php</div>
+<pre><code>&lt;form method="post"&gt;
+    &lt;label&gt;&lt;input type="radio" name="sexo" value="M"&gt; Masculino&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="sexo" value="F"&gt; Femenino&lt;/label&gt;
+    &lt;input type="submit" value="Enviar"&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST["sexo"])) {
+    echo "Has elegido: " . $_POST["sexo"];
+}
+?&gt;</code></pre>
+</div>
+</div>
+
+<h3>Mini 11.6 · Checkboxes (varios)</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Los checkboxes con <code>[]</code> llegan como array.</p>
+<div class="solution">
+<div class="solution-title">📄 checkboxes.php</div>
+<pre><code>&lt;form method="post"&gt;
+    &lt;label&gt;&lt;input type="checkbox" name="aficiones[]" value="Deporte"&gt; Deporte&lt;/label&gt;
+    &lt;label&gt;&lt;input type="checkbox" name="aficiones[]" value="Música"&gt; Música&lt;/label&gt;
+    &lt;label&gt;&lt;input type="checkbox" name="aficiones[]" value="Cine"&gt; Cine&lt;/label&gt;
+    &lt;input type="submit" value="Enviar"&gt;
+&lt;/form&gt;
+
+&lt;?php
+$aficiones = $_POST["aficiones"] ?? array();
+if (count($aficiones) &gt; 0) {
+    foreach ($aficiones as $a) {
+        echo "&lt;p&gt;$a&lt;/p&gt;";
+    }
+}
+?&gt;</code></pre>
+</div>
+</div>
+
+<h3>Mini 11.7 · Select</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Un desplegable.</p>
+<div class="solution">
+<div class="solution-title">📄 select.php</div>
+<pre><code>&lt;form method="post"&gt;
+    &lt;label for="pais"&gt;País:&lt;/label&gt;
+    &lt;select id="pais" name="pais"&gt;
+        &lt;option value="ES"&gt;España&lt;/option&gt;
+        &lt;option value="FR"&gt;Francia&lt;/option&gt;
+        &lt;option value="IT"&gt;Italia&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;input type="submit" value="Enviar"&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST["pais"])) {
+    echo "Has elegido: " . $_POST["pais"];
+}
+?&gt;</code></pre>
+</div>
+</div>
+
+<h3>Mini 11.8 · Textarea</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Un área de texto larga.</p>
+<div class="solution">
+<div class="solution-title">📄 textarea.php</div>
+<pre><code>&lt;form method="post"&gt;
+    &lt;label for="obs"&gt;Observaciones:&lt;/label&gt;
+    &lt;textarea id="obs" name="obs" rows="4"&gt;&lt;/textarea&gt;
+    &lt;input type="submit" value="Enviar"&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST["obs"])) {
+    echo "&lt;p&gt;" . htmlspecialchars($_POST["obs"]) . "&lt;/p&gt;";
+}
+?&gt;</code></pre>
+</div>
+</div>
+</section>
+
+<!-- ================================================ -->
+<!-- SECCIÓN 12 — PÁGINA AUTOPROCESADA -->
+<!-- ================================================ -->
+<section id="mini-auto" class="card">
+<h2>12. Página autoprocesada</h2>
+
+<div class="leccion">
+<strong>¿Qué es?</strong>
+<p>Un <em>único</em> archivo <code>.php</code> que:</p>
+<ol>
+<li>Si el usuario llega por primera vez (GET) → muestra el formulario.</li>
+<li>Si el usuario envía el formulario (POST) → procesa y muestra el resultado.</li>
+</ol>
+<p>Se decide con <code>$_SERVER["REQUEST_METHOD"]</code>, que vale "GET" o "POST".</p>
+</div>
+
+<h3>Mini 12.1 · Patrón mínimo</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Entender el esqueleto antes de tocar ningún ejercicio.</p>
+<div class="solution">
+<div class="solution-title">📄 mini_auto.php</div>
+<pre><code>&lt;?php
+$resultado = "";
+$mostrar_resultado = false;
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $nombre = trim($_POST["nombre"] ?? "");
+    if ($nombre === "") {
+        $resultado = "Escribe algo, por favor";
+    } else {
+        $resultado = "Hola, $nombre";
+    }
+    $mostrar_resultado = true;
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;Mini&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+    &lt;?php if (!$mostrar_resultado) { ?&gt;
+        &lt;form method="post"&gt;
+            &lt;input type="text" name="nombre"&gt;
+            &lt;input type="submit" value="Enviar"&gt;
+        &lt;/form&gt;
+    &lt;?php } else { ?&gt;
+        &lt;p&gt;&lt;?= htmlspecialchars($resultado) ?&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;a href="mini_auto.php"&gt;Volver&lt;/a&gt;&lt;/p&gt;
+    &lt;?php } ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+<div class="explain">
+<strong>📚 Las 4 piezas del patrón</strong>
+<ul>
+<li><code>$mostrar_resultado = false</code> — bandera: al principio no hay datos.</li>
+<li><code>if ($_SERVER["REQUEST_METHOD"] === "POST")</code> — detecta si vienen del formulario.</li>
+<li>Dentro: recoges datos, procesas, y pones <code>$mostrar_resultado = true</code>.</li>
+<li>En el HTML: <code>if (!$mostrar_resultado) { formulario } else { resultado }</code>.</li>
+</ul>
+</div>
+</div>
+
+<h3>Mini 12.2 · Repoblado del formulario</h3>
+<div class="mini">
+<strong>🎯 Objetivo</strong>
+<p>Si quieres que el formulario se vea siempre y debajo aparezca el resultado (Forma A), usa esta variante.</p>
+<div class="solution">
+<div class="solution-title">📄 mini_auto_2.php</div>
+<pre><code>&lt;?php
+$nombre = "";
+$resultado = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $nombre = trim($_POST["nombre"] ?? "");
+    if ($nombre === "") {
+        $resultado = "Escribe algo";
+    } else {
+        $resultado = "Hola, $nombre";
+    }
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;Mini A&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+    &lt;form method="post"&gt;
+        &lt;input type="text" name="nombre"
+               value="&lt;?= htmlspecialchars($nombre) ?&gt;"&gt;
+        &lt;input type="submit" value="Enviar"&gt;
+    &lt;/form&gt;
+
+    &lt;?php if ($resultado !== "") { ?&gt;
+        &lt;p&gt;&lt;?= htmlspecialchars($resultado) ?&gt;&lt;/p&gt;
+    &lt;?php } ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+<div class="tip"><strong>Diferencia:</strong> aquí el formulario <em>siempre</em> se ve, con lo escrito dentro. Debajo aparece el resultado si lo hay. Es el patrón que usaremos en la mayoría de ejercicios.</div>
+</div>
+
+<div class="goal"><strong>Ya tienes todo lo necesario.</strong> Ahora sí, los 10 ejercicios del Tema 2 del PDF.</div>
+</section>
+
+<!-- ================================================ -->
+<!-- EJERCICIOS DEL PDF -->
+<!-- ================================================ -->
+<section id="t2" class="card">
+<h2>Ejercicios del Tema 2 (del PDF)</h2>
+
+<!-- ============ EJ 1 ============ -->
+<h3>Ejercicio 1 · Cadena de frío</h3>
+<div class="exercise">
+<strong>🎯 Enunciado</strong>
+<p>Para garantizar la cadena de frío de cajas con vacunas, se tiene un array con las temperaturas registradas por cada caja. Indicar <strong>qué cajas han superado los 4º</strong> en algún momento.</p>
+<pre><code>&lt;?php
+$temperaturas = array();
+$temperaturas['Caja_1'] = array(1,1,2,3,2,1,2,3,3,3,2,1,3,4);
+$temperaturas['Caja_2'] = array(0,0,3,2,4,3,2,0,1,2,3,4,2,1);
+$temperaturas['Caja_3'] = array(3,1,2,3,5,2,2,0,1,2,3,4,2,1);
+$temperaturas['Caja_4'] = array(2,2,2,3,5,2,3,2,0,1,2,3,0,1);
+$temperaturas['Caja_5'] = array(0,3,2,3,5,2,3,2,0,1,2,3,0,1);
+?&gt;</code></pre>
+
+<div class="files"><strong>Archivos</strong>
+<ul><li><code>cajas.php</code></li><li><code>cajas.css</code></li></ul>
+</div>
+
+<div class="output">Con umbral 4º: Caja_3, Caja_4 y Caja_5 han superado el límite.</div>
+
+<div class="solution">
+<div class="solution-title">📄 cajas.php</div>
+<pre><code>&lt;?php
+// ============================================================
+// DATOS: cada caja tiene un array de temperaturas
+// ============================================================
+$temperaturas = array();
+$temperaturas['Caja_1'] = array(1,1,2,3,2,1,2,3,3,3,2,1,3,4);
+$temperaturas['Caja_2'] = array(0,0,3,2,4,3,2,0,1,2,3,4,2,1);
+$temperaturas['Caja_3'] = array(3,1,2,3,5,2,2,0,1,2,3,4,2,1);
+$temperaturas['Caja_4'] = array(2,2,2,3,5,2,3,2,0,1,2,3,0,1);
+$temperaturas['Caja_5'] = array(0,3,2,3,5,2,3,2,0,1,2,3,0,1);
+
+// ============================================================
+// VARIABLES
+// ============================================================
+$mostrar_resultado = false;    // bandera: ¿ya tenemos datos?
+$lista_superadas   = array();  // aquí guardaremos las cajas que superan 4º
+
+// ============================================================
+// PROCESAMIENTO
+// ============================================================
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    // foreach externo: recorre cada CAJA
+    // $nombre_caja = clave ("Caja_1")
+    // $valores     = valor (array de temperaturas)
+    foreach ($temperaturas as $nombre_caja =&gt; $valores) {
+
+        $supero = false;   // por defecto esta caja no superó
+
+        // foreach interno: recorre cada TEMPERATURA
+        foreach ($valores as $t) {
+            if ($t &gt; 4) {          // si encontramos una &gt; 4
+                $supero = true;     // marcamos
+                break;              // y salimos del bucle interno
+            }
+        }
+
+        if ($supero === true) {
+            $lista_superadas[] = $nombre_caja;   // añadimos al array
+        }
+    }
+
+    $mostrar_resultado = true;
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Cadena de frío&lt;/title&gt;
+    &lt;link rel="stylesheet" href="cajas.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="card"&gt;
+
+        &lt;?php if (!$mostrar_resultado) { ?&gt;
+            &lt;!-- FORMULARIO --&gt;
+            &lt;h1&gt;Control de la cadena de frío&lt;/h1&gt;
+            &lt;form action="" method="post"&gt;
+                &lt;input type="submit" value="Comprobar cajas"&gt;
+            &lt;/form&gt;
+
+        &lt;?php } else { ?&gt;
+            &lt;!-- RESULTADO --&gt;
+            &lt;h1&gt;Cajas que han superado los 4º&lt;/h1&gt;
+
+            &lt;?php
+            $cuantas = count($lista_superadas);
+
+            if ($cuantas &gt; 0) {
+                echo "&lt;ul&gt;";
+                for ($i = 0; $i &lt; $cuantas; $i++) {
+                    echo "&lt;li&gt;" . $lista_superadas[$i] . "&lt;/li&gt;";
+                }
+                echo "&lt;/ul&gt;";
+            } else {
+                echo "&lt;p&gt;Ninguna caja ha superado los 4º.&lt;/p&gt;";
+            }
+            ?&gt;
+
+            &lt;p&gt;&lt;a href="cajas.php"&gt;← Volver a comprobar&lt;/a&gt;&lt;/p&gt;
+
+        &lt;?php } ?&gt;
+
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+
+<div class="explain">
+<strong>📚 Lo nuevo</strong>
+<ul>
+<li><code>foreach ($temperaturas as $nombre_caja =&gt; $valores)</code> — recorre el array asociativo. <code>$nombre_caja</code> es la clave, <code>$valores</code> es el array interno.</li>
+<li><code>foreach ($valores as $t)</code> — recorre el array interno sin <code>=&gt;</code> porque solo queremos los valores.</li>
+<li><code>break;</code> — sale del bucle interior en cuanto encuentra una temperatura &gt; 4.</li>
+<li><code>$lista_superadas[] = $nombre_caja;</code> — añade un elemento al final del array.</li>
+</ul>
+</div>
+</div>
+
+<!-- ============ EJ 2 ============ -->
+<h3>Ejercicio 2 · Formulario tabla de multiplicar</h3>
+<div class="exercise">
+<strong>🎯 Enunciado</strong>
+<p>Realizar un HTML con un formulario que pida qué tabla quieres ver. Por GET le pasamos el número y en otro PHP se muestra la tabla.</p>
+<div class="files"><strong>Archivos</strong>
+<ul><li><code>form_tabla.html</code> (formulario)</li><li><code>ver_tabla.php</code> (resultado)</li><li><code>tabla.css</code></li></ul>
+</div>
+<div class="output">Introduce 5 → muestra la tabla del 5 (5x1, 5x2, ..., 5x10).</div>
+
+<div class="solution">
+<div class="solution-title">📄 form_tabla.html</div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Formulario tabla&lt;/title&gt;
+    &lt;link rel="stylesheet" href="tabla.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;¿Qué tabla quieres ver?&lt;/h1&gt;
+    &lt;div class="contenedor"&gt;
+
+        &lt;form action="ver_tabla.php" method="get"&gt;
+
+            &lt;label for="tabla"&gt;Introduce un número del 1 al 10:&lt;/label&gt;
+            &lt;br&gt;&lt;br&gt;
+            &lt;input type="number" id="tabla" name="tabla"
+                   min="1" max="10" required&gt;
+            &lt;input type="submit" value="Ver Tabla"&gt;
+
+        &lt;/form&gt;
+
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+
+<div class="solution">
+<div class="solution-title">📄 ver_tabla.php</div>
+<pre><code>&lt;?php
+// Si NO llega el parámetro, mostramos aviso
+if (!isset($_GET["tabla"])) {
+    echo "&lt;p&gt;No has enviado ninguna tabla.&lt;/p&gt;";
+    exit;
+}
+
+$numero = (int)$_GET["tabla"];
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Resultado tabla&lt;/title&gt;
+    &lt;link rel="stylesheet" href="tabla.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Tabla de multiplicar&lt;/h1&gt;
+    &lt;div class="contenedor"&gt;
+
+        &lt;?php
+        if ($numero &gt;= 1 &amp;&amp; $numero &lt;= 10) {
+            echo "&lt;table class='tabla'&gt;";
+            echo "&lt;tr&gt;&lt;th colspan='2'&gt;Tabla del $numero&lt;/th&gt;&lt;/tr&gt;";
+
+            // Bucle del 1 al 10 para generar la tabla
+            for ($j = 1; $j &lt;= 10; $j++) {
+                $resultado = $numero * $j;
+                echo "&lt;tr&gt;";
+                echo "&lt;td&gt;$numero x $j&lt;/td&gt;";
+                echo "&lt;td&gt;$resultado&lt;/td&gt;";
+                echo "&lt;/tr&gt;";
+            }
+            echo "&lt;/table&gt;";
+        } else {
+            echo "&lt;p&gt;Número fuera de rango. Debe ser del 1 al 10.&lt;/p&gt;";
+        }
+        ?&gt;
+
+        &lt;p&gt;&lt;a href="form_tabla.html"&gt;← Volver al formulario&lt;/a&gt;&lt;/p&gt;
+
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+
+<div class="explain">
+<strong>📚 Detalles</strong>
+<ul>
+<li>Son <strong>dos archivos</strong>: el <code>form action="ver_tabla.php"</code> del formulario envía a otro archivo.</li>
+<li><code>if (!isset($_GET["tabla"]))</code> — comprueba que el parámetro llegó.</li>
+<li><code>(int)$_GET["tabla"]</code> — fuerza a entero por seguridad.</li>
+<li><code>colspan='2'</code> — hace que el encabezado ocupe dos columnas.</li>
+</ul>
+</div>
+</div>
+
+<!-- ============ EJ 3 ============ -->
+<h3>Ejercicio 3 · Tabla de multiplicar autoprocesada</h3>
+<div class="exercise">
+<strong>🎯 Enunciado</strong>
+<p>Ahora todo en <strong>un solo archivo</strong>: misma funcionalidad que el ejercicio 2, pero con página autoprocesada.</p>
+<div class="files"><strong>Archivos</strong>
+<ul><li><code>tabla_auto.php</code></li><li><code>tabla.css</code></li></ul>
+</div>
+
+<div class="solution">
+<div class="solution-title">📄 tabla_auto.php</div>
+<pre><code>&lt;?php
+// ============================================================
+// VARIABLES
+// ============================================================
+$numero            = "";      // número que escribirá el usuario
+$mostrar_resultado = false;   // bandera: ¿ya hay datos?
+
+// ============================================================
+// PROCESAMIENTO
+// ============================================================
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $numero = (int)$_POST["tabla"];   // recogemos y forzamos a entero
+    $mostrar_resultado = true;        // activamos la bandera
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Tabla de multiplicar&lt;/title&gt;
+    &lt;link rel="stylesheet" href="tabla.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Tabla de multiplicar&lt;/h1&gt;
+    &lt;div class="contenedor"&gt;
+
+        &lt;?php if (!$mostrar_resultado) { ?&gt;
+            &lt;!-- FORMULARIO --&gt;
+            &lt;h2&gt;¿Qué tabla quieres ver?&lt;/h2&gt;
+            &lt;form action="" method="post"&gt;
+                &lt;label for="tabla"&gt;Introduce un número del 1 al 10:&lt;/label&gt;
+                &lt;br&gt;&lt;br&gt;
+                &lt;input type="number" id="tabla" name="tabla"
+                       min="1" max="10" required&gt;
+                &lt;input type="submit" value="Ver Tabla"&gt;
+            &lt;/form&gt;
+
+        &lt;?php } else { ?&gt;
+            &lt;!-- RESULTADO --&gt;
+            &lt;?php
+            if ($numero &gt;= 1 &amp;&amp; $numero &lt;= 10) {
+                echo "&lt;table class='tabla'&gt;";
+                echo "&lt;tr&gt;&lt;th colspan='2'&gt;Tabla del $numero&lt;/th&gt;&lt;/tr&gt;";
+
+                for ($j = 1; $j &lt;= 10; $j++) {
+                    $resultado = $numero * $j;
+                    echo "&lt;tr&gt;";
+                    echo "&lt;td&gt;$numero x $j&lt;/td&gt;";
+                    echo "&lt;td&gt;$resultado&lt;/td&gt;";
+                    echo "&lt;/tr&gt;";
+                }
+                echo "&lt;/table&gt;";
+            } else {
+                echo "&lt;p&gt;Número fuera de rango. Debe ser del 1 al 10.&lt;/p&gt;";
+            }
+            ?&gt;
+
+            &lt;p&gt;&lt;a href="tabla_auto.php"&gt;← Volver al formulario&lt;/a&gt;&lt;/p&gt;
+
+        &lt;?php } ?&gt;
+
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+</div>
+
+<!-- ============ EJ 4 ============ -->
+<h3>Ejercicio 4 · Juego de adivinanza</h3>
+<div class="exercise">
+<strong>🎯 Enunciado</strong>
+<p>Formulario que pide un número del 1 al 10. El ordenador "piensa" un número aleatorio y te dice si has acertado.</p>
+<div class="files"><strong>Archivos</strong>
+<ul><li><code>adivinanza.php</code></li><li><code>adivinanza.css</code></li></ul>
+</div>
+<div class="output">Escribes 5 → "Tú has dicho: 5. Yo estaba pensando en: 7. No has acertado."</div>
+
+<div class="solution">
+<div class="solution-title">📄 adivinanza.php</div>
+<pre><code>&lt;?php
+// ============================================================
+// VARIABLES
+// ============================================================
+$numeroUsuario     = "";
+$numeroPensado     = "";
+$resultado         = "";
+$mostrar_resultado = false;
+
+// ============================================================
+// PROCESAMIENTO
+// ============================================================
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $numeroUsuario = (int)$_POST["numero"];   // número del usuario
+    $numeroPensado = rand(1, 10);             // número aleatorio 1-10
+
+    if ($numeroUsuario === $numeroPensado) {
+        $resultado = "¡Has acertado!";
+    } else {
+        $resultado = "No has acertado. ¡Inténtalo de nuevo!";
+    }
+
+    $mostrar_resultado = true;
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Adivinanza&lt;/title&gt;
+    &lt;link rel="stylesheet" href="adivinanza.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;?php if (!$mostrar_resultado) { ?&gt;
+        &lt;!-- FORMULARIO --&gt;
+        &lt;h1&gt;PIENSA UN NÚMERO DEL 1 AL 10&lt;/h1&gt;
+        &lt;p&gt;Y veremos si aciertas...&lt;/p&gt;
+
+        &lt;form action="" method="post"&gt;
+            &lt;label for="numero"&gt;Escribe tu número:&lt;/label&gt;
+            &lt;input type="number" id="numero" name="numero"
+                   min="1" max="10" required&gt;
+            &lt;br&gt;&lt;br&gt;
+            &lt;input type="submit" value="Adivinar"&gt;
+        &lt;/form&gt;
+
+    &lt;?php } else { ?&gt;
+        &lt;!-- RESULTADO --&gt;
+        &lt;h1&gt;Resultado&lt;/h1&gt;
+
+        &lt;?php
+        echo "&lt;p&gt;Tú has dicho: &lt;strong&gt;$numeroUsuario&lt;/strong&gt;&lt;/p&gt;";
+        echo "&lt;p&gt;Yo estaba pensando en: &lt;strong&gt;$numeroPensado&lt;/strong&gt;&lt;/p&gt;";
+        echo "&lt;p&gt;$resultado&lt;/p&gt;";
+        ?&gt;
+
+        &lt;p&gt;&lt;a href="adivinanza.php"&gt;← Volver a jugar&lt;/a&gt;&lt;/p&gt;
+
+    &lt;?php } ?&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+
+<div class="explain">
+<strong>📚 Lo nuevo</strong>
+<ul>
+<li><code>rand(1, 10)</code> — número aleatorio entero entre 1 y 10.</li>
+<li>Comparación estricta <code>===</code> entre el número del usuario y el pensado.</li>
+</ul>
+</div>
+</div>
+
+<!-- ============ EJ 5 ============ -->
+<h3>Ejercicio 5 · Letra del DNI</h3>
+<div class="exercise">
+<strong>🎯 Enunciado</strong>
+<p>Calcular la letra del DNI a partir del número. Se usa la tabla <code>"TRWAGMYFPDXBNJZSQVHLCKE"</code> y el índice <code>número % 23</code>.</p>
+<div class="files"><strong>Archivos</strong>
+<ul><li><code>dni.php</code></li><li><code>dni.css</code></li></ul>
+</div>
+<div class="output">Introduce 12345678 → letra Z.</div>
+
+<div class="solution">
+<div class="solution-title">📄 dni.php</div>
+<pre><code>&lt;?php
+// ============================================================
+// VARIABLES
+// ============================================================
+$letras = "TRWAGMYFPDXBNJZSQVHLCKE";   // 23 letras
+$dni    = "";
+$letra  = "";
+$mostrar_resultado = false;
+
+// ============================================================
+// PROCESAMIENTO
+// ============================================================
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $dni   = (int)$_POST["dni"];
+    $letra = $letras[$dni % 23];   // la letra según el resto
+    $mostrar_resultado = true;
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;DNI&lt;/title&gt;
+    &lt;link rel="stylesheet" href="dni.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Calcula la letra del DNI&lt;/h1&gt;
+
+    &lt;?php if (!$mostrar_resultado) { ?&gt;
+        &lt;!-- FORMULARIO --&gt;
+        &lt;form action="" method="post"&gt;
+            &lt;label for="dni"&gt;Introduce tu DNI:&lt;/label&gt;
+            &lt;br&gt;&lt;br&gt;
+            &lt;input type="number" id="dni" name="dni" required&gt;
+            &lt;input type="submit" value="Calcular letra"&gt;
+        &lt;/form&gt;
+
+    &lt;?php } else { ?&gt;
+        &lt;!-- RESULTADO --&gt;
+        &lt;h1&gt;Resultado&lt;/h1&gt;
+
+        &lt;?php
+        echo "&lt;p&gt;El DNI " . $dni . " tiene la letra: &lt;strong&gt;"
+             . $letra . "&lt;/strong&gt;&lt;/p&gt;";
+        ?&gt;
+
+        &lt;p&gt;&lt;a href="dni.php"&gt;← Calcular otro DNI&lt;/a&gt;&lt;/p&gt;
+
+    &lt;?php } ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+
+<div class="explain">
+<strong>📚 Cómo funciona</strong>
+<ul>
+<li><code>$letras</code> es una cadena de 23 caracteres. Se accede a cada letra como si fuera un array: <code>$letras[0]</code> es 'T', <code>$letras[1]</code> es 'R', etc.</li>
+<li><code>$dni % 23</code> devuelve un número entre 0 y 22.</li>
+<li>Con ese índice sacamos la letra correspondiente.</li>
+</ul>
+</div>
+</div>
+
+<!-- ============ EJ 6 ============ -->
+<h3>Ejercicio 6 · Notas de alumnos</h3>
+<div class="exercise">
+<strong>🎯 Enunciado</strong>
+<p>Pedir nombre y nota. Mostrar "Enhorabuena [nombre] has aprobado" o "Lo siento [nombre] has suspendido".</p>
+<div class="files"><strong>Archivos</strong>
+<ul><li><code>notas.php</code></li><li><code>notas.css</code></li></ul>
+</div>
+
+<div class="solution">
+<div class="solution-title">📄 notas.php</div>
+<pre><code>&lt;?php
+// ============================================================
+// VARIABLES
+// ============================================================
+$nombre = "";
+$nota   = 0;
+$mensaje = "";
+$mostrar_resultado = false;
+
+// ============================================================
+// PROCESAMIENTO
+// ============================================================
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $nombre = $_POST["nombre"];
+    $nota   = $_POST["nota"];
+
+    if ($nota &gt;= 5) {
+        $mensaje = "Enhorabuena has aprobado";
+    } else {
+        $mensaje = "Lo siento, has suspendido";
+    }
+
+    $mostrar_resultado = true;
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Notas&lt;/title&gt;
+    &lt;link rel="stylesheet" href="notas.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;?php if (!$mostrar_resultado) { ?&gt;
+        &lt;!-- FORMULARIO --&gt;
+        &lt;h1&gt;CONSULTA DE NOTAS&lt;/h1&gt;
+
+        &lt;form action="" method="post"&gt;
+            &lt;label for="nombre"&gt;Nombre del Alumno:&lt;/label&gt;
+            &lt;input type="text" id="nombre" name="nombre" required&gt;
+            &lt;br&gt;&lt;br&gt;
+
+            &lt;label for="nota"&gt;Nota:&lt;/label&gt;
+            &lt;input type="number" id="nota" name="nota"
+                   min="0" max="10" step="0.1"&gt;
+            &lt;br&gt;&lt;br&gt;
+
+            &lt;input type="submit" value="Consultar Notas"&gt;
+        &lt;/form&gt;
+
+    &lt;?php } else { ?&gt;
+        &lt;!-- RESULTADO --&gt;
+        &lt;h1&gt;Resultado de la nota&lt;/h1&gt;
+
+        &lt;?php
+        echo "&lt;p&gt;\"$nombre\" $mensaje con una nota de $nota&lt;/p&gt;";
+        ?&gt;
+
+        &lt;p&gt;&lt;a href="notas.php"&gt;← Probar con otro alumno&lt;/a&gt;&lt;/p&gt;
+
+    &lt;?php } ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+
+<div class="explain">
+<strong>📚 Detalles</strong>
+<ul>
+<li><code>step="0.1"</code> en el input permite decimales (por ejemplo 6.5).</li>
+<li>El mensaje se decide con un <code>if</code> según la nota.</li>
+</ul>
+</div>
+</div>
+
+<!-- ============ EJ 7 ============ -->
+<h3>Ejercicio 7 · Calendario del mes</h3>
+<div class="exercise">
+<strong>🎯 Enunciado</strong>
+<p>Pedir un mes y pintar un calendario con los días que tiene. Usar un <code>switch</code> para decidir cuántos días tiene cada mes.</p>
+<div class="files"><strong>Archivos</strong>
+<ul><li><code>calendario.php</code></li><li><code>calendario.css</code></li></ul>
+</div>
+<div class="output">Escribes "abril" → calendario con 30 días distribuidos en filas de 7.</div>
+
+<div class="solution">
+<div class="solution-title">📄 calendario.php</div>
+<pre><code>&lt;?php
+// ============================================================
+// VARIABLES
+// ============================================================
+$mes = "";
+$dias = 0;
+$mostrar_resultado = false;
+
+// ============================================================
+// PROCESAMIENTO
+// ============================================================
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $mes = strtolower($_POST["mes"]);   // a minúsculas
+
+    switch ($mes) {
+        case "enero": case "marzo": case "mayo": case "julio":
+        case "agosto": case "octubre": case "diciembre":
+            $dias = 31;
+            break;
+        case "abril": case "junio": case "septiembre": case "noviembre":
+            $dias = 30;
+            break;
+        case "febrero":
+            $dias = 28;
+            break;
+        default:
+            $dias = 0;
+    }
+
+    $mostrar_resultado = true;
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Calendario&lt;/title&gt;
+    &lt;link rel="stylesheet" href="calendario.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Calendario del mes&lt;/h1&gt;
+
+    &lt;?php if (!$mostrar_resultado) { ?&gt;
+        &lt;!-- FORMULARIO --&gt;
+        &lt;form action="" method="post"&gt;
+            &lt;label for="mes"&gt;Introduce un mes:&lt;/label&gt;
+            &lt;input type="text" id="mes" name="mes" required&gt;
+            &lt;input type="submit" value="Ver calendario"&gt;
+        &lt;/form&gt;
+
+    &lt;?php } else { ?&gt;
+        &lt;!-- RESULTADO --&gt;
+
+        &lt;?php if ($dias == 0) { ?&gt;
+            &lt;p&gt;Mes no válido. &lt;a href="calendario.php"&gt;Volver&lt;/a&gt;&lt;/p&gt;
+        &lt;?php } else { ?&gt;
+
+            &lt;?php
+            echo "&lt;h2&gt;" . htmlspecialchars($mes) . " (" . $dias . " días)&lt;/h2&gt;";
+            ?&gt;
+
+            &lt;table class="calendario"&gt;
+                &lt;tr&gt;
+                    &lt;th&gt;L&lt;/th&gt;&lt;th&gt;M&lt;/th&gt;&lt;th&gt;X&lt;/th&gt;
+                    &lt;th&gt;J&lt;/th&gt;&lt;th&gt;V&lt;/th&gt;&lt;th&gt;S&lt;/th&gt;&lt;th&gt;D&lt;/th&gt;
+                &lt;/tr&gt;
+
+                &lt;?php
+                // Empezamos en el día 1
+                $dia = 1;
+
+                // Mientras queden días por pintar...
+                while ($dia &lt;= $dias) {
+
+                    echo "&lt;tr&gt;";   // abrimos fila
+
+                    // Pintamos hasta 7 celdas como máximo
+                    for ($col = 0; $col &lt; 7 &amp;&amp; $dia &lt;= $dias; $col++) {
+                        echo "&lt;td&gt;$dia&lt;/td&gt;";
+                        $dia++;
+                    }
+
+                    echo "&lt;/tr&gt;";  // cerramos fila
+                }
+                ?&gt;
+            &lt;/table&gt;
+
+            &lt;p&gt;&lt;a href="calendario.php"&gt;← Probar otro mes&lt;/a&gt;&lt;/p&gt;
+
+        &lt;?php } ?&gt;
+
+    &lt;?php } ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+
+<div class="explain">
+<strong>📚 Lo nuevo</strong>
+<ul>
+<li><code>strtolower()</code> — convierte a minúsculas ("ABRIL" → "abril").</li>
+<li><code>switch</code> con varios <code>case</code> seguidos sin <code>break</code> — comparten el mismo bloque.</li>
+<li><code>while</code> externo + <code>for</code> interno para pintar filas de 7 celdas sin complicaciones.</li>
+</ul>
+</div>
+</div>
+
+<!-- ============ EJ 8 ============ -->
+<h3>Ejercicio 8 · Buscar alumno por expediente</h3>
+<div class="exercise">
+<strong>🎯 Enunciado</strong>
+<p>Array asociativo con expediente → nombre. Pedir un expediente y mostrar el nombre del alumno. Si no existe, mensaje de error.</p>
+<div class="files"><strong>Archivos</strong>
+<ul><li><code>alumnos.php</code></li><li><code>alumnos.css</code></li></ul>
+</div>
+
+<div class="solution">
+<div class="solution-title">📄 alumnos.php</div>
+<pre><code>&lt;?php
+// ============================================================
+// DATOS: array asociativo expediente =&gt; nombre
+// ============================================================
+$alumnos = array(
+    "1001" =&gt; "Luis Gómez",
+    "1002" =&gt; "María López",
+    "1003" =&gt; "Pedro Ruiz",
+    "1004" =&gt; "Ana Torres",
+    "1005" =&gt; "Carlos Sanz"
+);
+
+// ============================================================
+// VARIABLES
+// ============================================================
+$expediente        = "";
+$alumno_encontrado = "";
+$mostrar_resultado = false;
+
+// ============================================================
+// PROCESAMIENTO
+// ============================================================
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $expediente = $_POST["expediente"];
+    $mostrar_resultado = true;
+
+    // ¿Existe ese expediente en el array?
+    if (isset($alumnos[$expediente])) {
+        $alumno_encontrado = $alumnos[$expediente];
+    }
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Consulta alumnos&lt;/title&gt;
+    &lt;link rel="stylesheet" href="alumnos.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;?php if (!$mostrar_resultado) { ?&gt;
+        &lt;!-- FORMULARIO --&gt;
+        &lt;h1&gt;CONSULTA DE ALUMNOS&lt;/h1&gt;
+
+        &lt;form action="" method="post"&gt;
+            &lt;label for="expediente"&gt;Número de expediente:&lt;/label&gt;
+            &lt;input type="text" id="expediente" name="expediente" required&gt;
+            &lt;br&gt;&lt;br&gt;
+            &lt;input type="submit" value="Buscar alumno"&gt;
+        &lt;/form&gt;
+
+    &lt;?php } else { ?&gt;
+        &lt;!-- RESULTADO --&gt;
+
+        &lt;?php if ($alumno_encontrado != "") { ?&gt;
+            &lt;h1&gt;Alumno encontrado&lt;/h1&gt;
+            &lt;?php
+            echo "&lt;p&gt;Expediente &lt;strong&gt;$expediente&lt;/strong&gt;: "
+                 . $alumno_encontrado . "&lt;/p&gt;";
+            ?&gt;
+        &lt;?php } else { ?&gt;
+            &lt;h1&gt;Alumno no encontrado&lt;/h1&gt;
+            &lt;?php
+            echo "&lt;p&gt;No existe ningún alumno con el expediente "
+                 . "&lt;strong&gt;$expediente&lt;/strong&gt;.&lt;/p&gt;";
+            ?&gt;
+        &lt;?php } ?&gt;
+
+        &lt;p&gt;&lt;a href="alumnos.php"&gt;← Buscar otro alumno&lt;/a&gt;&lt;/p&gt;
+
+    &lt;?php } ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+
+<div class="explain">
+<strong>📚 Detalles</strong>
+<ul>
+<li><code>isset($alumnos[$expediente])</code> — comprueba si existe una clave con ese nombre en el array.</li>
+<li>Si existe, guardamos el valor en <code>$alumno_encontrado</code>.</li>
+<li>En el HTML comprobamos si <code>$alumno_encontrado</code> tiene contenido o no.</li>
+</ul>
+</div>
+</div>
+
+<!-- ============ EJ 9 ============ -->
+<h3>Ejercicio 9 · Factorial</h3>
+<div class="exercise">
+<strong>🎯 Enunciado</strong>
+<p>Crear una función <code>factorial($n)</code> que devuelva el factorial. Programa principal que la pruebe.</p>
+<div class="files"><strong>Archivos</strong>
+<ul><li><code>factorial.php</code></li><li><code>factorial.css</code></li></ul>
+</div>
+<div class="output">factorial(0) = 1
+factorial(1) = 1
+factorial(5) = 120
+factorial(10) = 3628800</div>
+
+<div class="solution">
+<div class="solution-title">📄 factorial.php</div>
+<pre><code>&lt;?php
+// ============================================================
+// FUNCIÓN: factorial
+// ============================================================
+function factorial($n) {
+    $resultado = 1;                          // acumulador
+    for ($i = 1; $i &lt;= $n; $i++) {
+        $resultado = $resultado * $i;        // multiplicamos
+    }
+    return $resultado;
+}
+
+// ============================================================
+// PROGRAMA PRINCIPAL
+// ============================================================
+$numero = "";
+$resultado = "";
+$mostrar_resultado = false;
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $numero = (int)$_POST["numero"];
+    $resultado = factorial($numero);
+    $mostrar_resultado = true;
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Factorial&lt;/title&gt;
+    &lt;link rel="stylesheet" href="factorial.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;?php if (!$mostrar_resultado) { ?&gt;
+        &lt;!-- FORMULARIO --&gt;
+        &lt;h1&gt;CALCULAR FACTORIAL&lt;/h1&gt;
+
+        &lt;form action="" method="post"&gt;
+            &lt;label for="numero"&gt;Introduce un número:&lt;/label&gt;
+            &lt;input type="number" id="numero" name="numero" min="0" required&gt;
+            &lt;br&gt;&lt;br&gt;
+            &lt;input type="submit" value="Calcular factorial"&gt;
+        &lt;/form&gt;
+
+    &lt;?php } else { ?&gt;
+        &lt;!-- RESULTADO --&gt;
+        &lt;h1&gt;Resultado&lt;/h1&gt;
+
+        &lt;?php
+        echo "&lt;p&gt;El factorial de &lt;strong&gt;$numero&lt;/strong&gt; es "
+             . "&lt;strong&gt;$resultado&lt;/strong&gt;&lt;/p&gt;";
+        ?&gt;
+
+        &lt;p&gt;&lt;a href="factorial.php"&gt;← Calcular otro factorial&lt;/a&gt;&lt;/p&gt;
+
+    &lt;?php } ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+
+<div class="explain">
+<strong>📚 Detalles</strong>
+<ul>
+<li><code>function factorial($n) { ... }</code> — declara la función con un parámetro.</li>
+<li><code>for ($i = 1; $i &lt;= $n; $i++)</code> — recorre desde 1 hasta el número.</li>
+<li><code>$resultado = $resultado * $i;</code> — multiplica el acumulador cada vuelta.</li>
+<li>Si <code>$n</code> es 0, el bucle no se ejecuta y devuelve 1 (que es lo correcto).</li>
+</ul>
+</div>
+</div>
+
+<!-- ============ EJ 10 ============ -->
+<h3>Ejercicio 10 · controla_entrada() (seguridad)</h3>
+<div class="exercise">
+<strong>🎯 Enunciado</strong>
+<p>Función que limpia una cadena con <code>trim</code>, <code>strip_tags</code> y <code>htmlspecialchars</code>. Si queda vacía, devuelve <code>false</code>.</p>
+<div class="files"><strong>Archivos</strong>
+<ul><li><code>funciones.php</code></li><li><code>prueba.php</code></li><li><code>prueba.css</code></li></ul>
+</div>
+
+<div class="solution">
+<div class="solution-title">📄 funciones.php</div>
+<pre><code>&lt;?php
+function controla_entrada($valor) {
+    $valor = trim($valor);                                       // quita espacios
+    $valor = strip_tags($valor);                                 // quita &lt;etiquetas&gt;
+    $valor = htmlspecialchars($valor, ENT_QUOTES, "UTF-8");      // escapa caracteres
+    if ($valor === "") {
+        return false;
+    }
+    return $valor;
+}</code></pre>
+</div>
+
+<div class="solution">
+<div class="solution-title">📄 prueba.php</div>
+<pre><code>&lt;?php require_once __DIR__ . "/funciones.php"; ?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Prueba controla_entrada&lt;/title&gt;
+    &lt;link rel="stylesheet" href="prueba.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Prueba de controla_entrada()&lt;/h1&gt;
+
+    &lt;?php
+    $casos = array("  hola  ", "&lt;script&gt;alert&lt;/script&gt;", "   ");
+
+    foreach ($casos as $c) {
+        $r = controla_entrada($c);
+
+        echo "&lt;p&gt;Entrada: '" . htmlspecialchars($c) . "' =&amp;gt; ";
+
+        if ($r === false) {
+            echo "&lt;span style='color:red'&gt;false&lt;/span&gt;";
+        } else {
+            echo "&lt;span style='color:green'&gt;\"$r\"&lt;/span&gt;";
+        }
+
+        echo "&lt;/p&gt;";
+    }
+    ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+
+<div class="explain">
+<strong>📚 Detalles</strong>
+<ul>
+<li><code>trim()</code> — quita espacios por delante y por detrás.</li>
+<li><code>strip_tags()</code> — quita etiquetas HTML.</li>
+<li><code>htmlspecialchars()</code> — convierte caracteres especiales en entidades.</li>
+<li><code>require_once __DIR__ . "/funciones.php";</code> — incluye el archivo una sola vez.</li>
+<li><code>__DIR__</code> — ruta absoluta del archivo actual.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ================================================ -->
+<!-- CHECKLIST -->
+<!-- ================================================ -->
+<section id="checklist" class="card">
+<h2>Checklist de progreso</h2>
+<div class="progress"><div class="progressbar" id="bar"></div></div>
+<div id="checklist-items" class="checklist">
+<label><input type="checkbox"> 1. Sintaxis y comentarios</label>
+<label><input type="checkbox"> 2. Variables y comillas</label>
+<label><input type="checkbox"> 3. Tipos y casting</label>
+<label><input type="checkbox"> 4. Operadores (aritméticos, comparación, lógicos, concatenación)</label>
+<label><input type="checkbox"> 5. if / elseif / else</label>
+<label><input type="checkbox"> 6. switch</label>
+<label><input type="checkbox"> 7. for</label>
+<label><input type="checkbox"> 8. while</label>
+<label><input type="checkbox"> 9. do-while</label>
+<label><input type="checkbox"> 10. break y continue</label>
+<label><input type="checkbox"> 11. Bucles anidados</label>
+<label><input type="checkbox"> 12. Arrays indexados</label>
+<label><input type="checkbox"> 13. Arrays asociativos</label>
+<label><input type="checkbox"> 14. Arrays multidimensionales</label>
+<label><input type="checkbox"> 15. foreach (solo valores y clave+valor)</label>
+<label><input type="checkbox"> 16. Funciones con y sin return</label>
+<label><input type="checkbox"> 17. isset / empty / is_null</label>
+<label><input type="checkbox"> 18. strip_tags / htmlspecialchars / filter_var</label>
+<label><input type="checkbox"> 19. Formularios GET y POST</label>
+<label><input type="checkbox"> 20. Inputs: text, number, radio, checkbox, select, textarea</label>
+<label><input type="checkbox"> 21. Página autoprocesada (patrón $_SERVER["REQUEST_METHOD"])</label>
+<label><input type="checkbox"> 22. Ejercicio 1: Cadena de frío</label>
+<label><input type="checkbox"> 23. Ejercicio 2-3: Tabla de multiplicar</label>
+<label><input type="checkbox"> 24. Ejercicio 4: Adivinanza</label>
+<label><input type="checkbox"> 25. Ejercicio 5: DNI</label>
+<label><input type="checkbox"> 26. Ejercicio 6: Notas</label>
+<label><input type="checkbox"> 27. Ejercicio 7: Calendario</label>
+<label><input type="checkbox"> 28. Ejercicio 8: Alumnos por expediente</label>
+<label><input type="checkbox"> 29. Ejercicio 9: Factorial</label>
+<label><input type="checkbox"> 30. Ejercicio 10: controla_entrada()</label>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>Tema 2 · Fundamentos de PHP — guía progresiva con mini-ejercicios y todos los ejercicios del PDF resueltos.</p>
+</footer>
+
+<script>
+const checks = [...document.querySelectorAll('#checklist-items input')];
+const bar = document.getElementById('bar');
+function update(){
+  const done = checks.filter(c => c.checked).length;
+  const pct = Math.round(done / checks.length * 100);
+  bar.style.width = pct + '%';
+  localStorage.setItem('phpTema2Progress', JSON.stringify(checks.map(c => c.checked)));
+}
+const saved = JSON.parse(localStorage.getItem('phpTema2Progress') || '[]');
+checks.forEach((c,i) => { if(saved[i]) c.checked = true; c.addEventListener('change', update); });
+update();
+</script>
+</body>
+</html>

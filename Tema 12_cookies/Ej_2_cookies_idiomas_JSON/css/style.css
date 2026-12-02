@@ -1,0 +1,75 @@
+/* 1. Estilo general de la página (fondo gris suave) */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+/* 2. El contenedor del formulario (el que ya tenías) */
+form {
+    background: #ffffff;
+    max-width: 500px; /* Un poco más estrecho para que quede mejor */
+    margin: 40px auto; /* Lo centra vertical y horizontalmente */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 3. Títulos y etiquetas (los textos de los campos) */
+label {
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+
+/* 4. Los campos de texto y número */
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Muy importante para que no se salgan del form */
+}
+
+/* 4.1. El selector de color (Para que no se aplaste) */
+input[type="color"] {
+    width: 100%;
+    height: 45px; /* Le damos una altura fija para que se vea como un cuadro */
+    margin-bottom: 20px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+
+/* 5. Los botones de opción (Radio buttons del index.php) */
+input[type="radio"] {
+    margin-right: 8px;
+    margin-bottom: 10px;
+}
+
+/* 6. El botón de enviar */
+input[type="submit"] {
+    background-color: #007bff; /* Color azul bonito */
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* 7. Efecto al pasar el ratón por el botón */
+input[type="submit"]:hover {
+    background-color: #0056b3;
+}

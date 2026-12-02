@@ -1,0 +1,20 @@
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        form, .registro {
+            background: white;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px black;
+        }

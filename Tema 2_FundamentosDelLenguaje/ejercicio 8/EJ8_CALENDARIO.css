@@ -1,0 +1,76 @@
+/* ============================================
+   ESTILOS BÁSICOS
+   ============================================ */
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;          /* fondo claro de la página */
+    text-align: center;
+    padding: 20px;
+}
+
+h1, h2 {
+    color: #2c3e50;
+}
+
+/* ---------- Formulario ---------- */
+
+input[type="text"] {
+    padding: 6px;
+    font-size: 1rem;
+    border: 1px solid #999;
+    border-radius: 4px;
+}
+
+input[type="submit"] {
+    padding: 6px 12px;
+    background: #3498db;          /* azul */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background: #2980b9;
+}
+
+/* ---------- Mensaje de error ---------- */
+
+.error {
+    color: red;
+    font-weight: bold;
+}
+
+/* ============================================
+   CALENDARIO
+   ============================================ */
+
+.calendario {
+    margin: 20px auto;            /* centrado horizontal */
+    border-collapse: collapse;
+    background: #fff9c4;          /* fondo amarillo claro del calendario */
+}
+
+/* Cabeceras (L M X J V S D) → azul con texto blanco */
+.calendario th {
+    background: #3498db;
+    color: white;
+    padding: 8px 12px;
+    border: 1px solid #2980b9;
+}
+
+/* Días del mes → fondo amarillo y texto negro */
+.calendario td {
+    background: #fff9c4;          /* amarillo claro */
+    color: black;                 /* días en negro */
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    text-align: center;
+    width: 40px;
+}
+
+/* Celdas vacías de relleno al final → un amarillo un poco distinto */
+.calendario td.vacio {
+    background: #fffde7;
+}

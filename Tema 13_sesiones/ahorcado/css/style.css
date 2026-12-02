@@ -1,0 +1,96 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    padding-top: 40px;
+    margin: 0;
+}
+
+.caja {
+    background: white;
+    width: 450px;
+    padding: 30px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Tamaño fijo para que no baile cuando cambia de imagen */
+.imagen-ahorcado {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.palabra {
+    font-size: 32px;
+    letter-spacing: 5px;
+    font-family: 'Courier New', Courier, monospace;
+    margin: 15px 0;
+    color: #2c3e50;
+}
+
+.letras-usadas {
+    color: #e74c3c;
+    font-weight: bold;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.letras-disponibles {
+    color: #27ae60;
+    font-size: 14px;
+}
+
+.formulario {
+    margin-top: 25px;
+}
+
+input[type="text"] {
+    padding: 10px;
+    font-size: 18px;
+    width: 50px;
+    text-align: center;
+    text-transform: uppercase;
+    border: 2px solid #3498db;
+    border-radius: 5px;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: #2980b9;
+}
+
+input[type="submit"], .boton-reiniciar {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin-left: 5px;
+}
+
+input[type="submit"]:hover, .boton-reiniciar:hover {
+    background-color: #2980b9;
+}
+
+.mensaje-ganar {
+    color: #27ae60;
+    font-size: 22px;
+}
+
+.mensaje-perder {
+    color: #e74c3c;
+    font-size: 22px;
+}

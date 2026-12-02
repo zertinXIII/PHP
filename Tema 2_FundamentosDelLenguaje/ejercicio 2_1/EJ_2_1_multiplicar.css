@@ -1,0 +1,37 @@
+body {
+  font-family: Arial, sans-serif;
+  background: white;
+  padding: 20px;
+}
+h1 {
+  text-align: center;
+  color: black;
+}
+.tabla {
+  width: 200px;
+  margin: 20px;
+  float: left;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0px 2px 6px black;
+}
+.tabla th {
+  background: blue;
+  color: white;
+  padding: 8px;
+  text-align: center;
+}
+.tabla td {
+  border: 1px solid white;
+  color:red;
+  padding: 6px;
+  text-align: center;
+}
+.tabla tr:nth-child(even) {
+  background: white;
+}
+.contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}

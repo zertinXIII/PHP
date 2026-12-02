@@ -1,0 +1,87 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+.header {
+    background-color: #cc0000;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.top-bar {
+    padding: 10px 20px;
+    text-align: right;
+}
+
+.btn-refresh {
+    background-color: #00aa00;
+    color: black;
+    padding: 10px 20px;
+    border: 1px solid black;
+    cursor: pointer;
+}
+
+.contenedor {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.panel-izquierdo {
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.panel-izquierdo input, 
+.panel-izquierdo button {
+    padding: 10px;
+    border: 1px solid black;
+    box-sizing: border-box;
+    width: 100%;
+}                               
+
+.panel-izquierdo button {
+    background-color: #cc0000;
+    cursor: pointer;
+}
+
+.panel-derecho {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Modificamos un poco .resultado para que sirva para el mensaje y el área renderizada */
+.resultado {
+    font-weight: bold;
+    padding: 10px;
+    border: 1px solid #999;
+    background-color: #e0e0e0; /* Un gris un poco más oscuro para distinguirlo */
+    margin-bottom: 10px;
+}
+
+/* Nueva clase para el texto que SÍ tiene negritas */
+.area-renderizada {
+    background-color: white;
+    padding: 10px;
+    border: 1px solid #999;
+    min-height: 50px;
+    font-family: Arial, sans-serif; /* Para que se vea igual que el textarea */
+    font-size: 16px;
+}
+
+/* Para el título del resultado */
+.titulo-resultado {
+    margin-top: 20px;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
