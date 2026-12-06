@@ -1,0 +1,92 @@
+/* Reseteo básico para quitar márgenes por defecto */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Estilos generales del cuerpo */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    display: flex;
+    justify-content: center; /* Centra el contenido horizontalmente */
+    align-items: center;     /* Centra el contenido verticalmente */
+    min-height: 100vh;       /* Ocupa todo el alto de la pantalla */
+}
+
+/* Contenedor principal que alinea los elementos verticalmente */
+.contenedor-principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 400px; /* Ancho máximo del formulario */
+    padding: 20px;
+}
+
+/* Estilos para la tarjeta del formulario */
+.tarjeta-formulario, form {
+    background-color: #ffffff;
+    width: 100%;
+    padding: 30px;
+    border-radius: 10px; /* Bordes redondeados */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    margin-top: 20px;
+}
+
+/* Estilos para los títulos */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Estilos para los inputs de texto, número y color */
+input[type="number"], 
+input[type="color"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+input[type="color"] {
+    height: 45px;
+    cursor: pointer; /* Cambia el cursor a mano */
+}
+
+/* Estilos para los radio buttons (selección de figura) */
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+input[type="radio"] {
+    margin-right: 10px;
+    transform: scale(1.2); /* Hace los botones un poco más grandes */
+}
+
+/* Estilos para los botones */
+button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #3498db; /* Color azul */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s; /* Animación de transición */
+    margin-top: 15px;
+}
+
+button[type="submit"]:hover {
+    background-color: #2980b9; /* Azul más oscuro al pasar el ratón */
+}
